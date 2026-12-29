@@ -1,0 +1,20 @@
+name: Check product guides
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  guides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo fmt --all -- --check
+      - run: cargo test --locked
+      - run: cargo run --locked -- dist
+      - run: unzip -tq dist/Exomotion-guide-*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exocore-docs
+          path: dist
+          retention-days: 7
