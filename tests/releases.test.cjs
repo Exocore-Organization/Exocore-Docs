@@ -19,4 +19,15 @@ for (const mutate of [
 ]){const d=fixture();mutate(d);assert.equal(validate(d),null);}
 const validWithExtras=fixture();validWithExtras.assets.push({name:"unknown.bin"});
 assert.equal(validate(validWithExtras).rows.length,9);
+const withDeltas=fixture("v1.1.4");
+for(const name of [
+  "ExoMotion-64bit-release-v1.1.3-to-v1.1.4-"+"b".repeat(64)+".exodelta",
+  "Desktop-windows-x64-v1.1.3-to-v1.1.4-"+"b".repeat(64)+".exodelta",
+  "Desktop-deb-amd64-v1.1.3-to-v1.1.4-"+"b".repeat(64)+".exodelta",
+  "APK-DELTAS-v1.1.3-to-v1.1.4-release.json","DESKTOP-DELTAS-v1.1.3-to-v1.1.4.json",
+  "ExoMotion-64bit-debug.apk"
+]) withDeltas.assets.push({name,state:"uploaded",size:1,digest:"sha256:"+"b".repeat(64),browser_download_url:REPO+"/releases/download/v1.1.4/"+name});
+assert.deepEqual(validate(withDeltas).rows.map(r=>r.name),spec("v1.1.4").map(r=>r[1]));
+withDeltas.assets=withDeltas.assets.filter(a=>a.name!=="ExoMotion.exe");
+assert.equal(validate(withDeltas),null,"Windows delta must never substitute for missing full EXE");
 console.log("Latest stable release validation: version, exact filenames, size, digest, canonical URL, missing/duplicate/unsafe assets passed");

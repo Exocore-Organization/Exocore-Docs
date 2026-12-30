@@ -22,6 +22,7 @@ pub(crate) const ENGLISH: &[(&str, &str)] = &[
     ("ai", "AI editing with MCP"),
     ("help", "Shortcuts and troubleshooting"),
     ("gallery", "Screenshot gallery"),
+    ("delta-updates", "Incremental updates"),
     ("download", "Downloads"),
 ];
 const EN_GROUPS: &[(usize, &str)] = &[

@@ -501,6 +501,43 @@ mod distribution_checks {
     }
 
     #[test]
+    fn delta_updates_linked_and_searchable() {
+        let app = App::load(Path::new(".")).unwrap();
+        let guide = std::str::from_utf8(&app.pages["/exomotion/delta-updates"].plain).unwrap();
+        for marker in [
+            "update-desktop",
+            "generate-apk-deltas.py",
+            "generate-release-deltas.sh",
+            "desktop-deltas.py",
+            "EXOMOTION_INCLUDE_DELTAS",
+            "EXOMOTION_INCLUDE_DESKTOP_DELTAS",
+            "original downloaded DEB",
+        ] {
+            assert!(guide.contains(marker), "missing {marker}");
+        }
+        for route in [
+            "/",
+            "/exomotion/",
+            "/exomotion/download",
+            "/exomotion/install",
+        ] {
+            let page = std::str::from_utf8(&app.pages[route].plain).unwrap();
+            assert!(
+                page.contains(r#"href="/exomotion/delta-updates"#),
+                "{route}"
+            );
+        }
+        assert!(
+            app.index
+                .search("q=incremental+updates")
+                .contains("/exomotion/delta-updates")
+        );
+        let offline = site::offline(Path::new(".")).unwrap();
+        assert!(offline.contains(r#"id="delta-updates""#));
+        assert!(offline.contains(r##"href="#delta-updates""##));
+    }
+
+    #[test]
     fn static_search_indexes_new_workflows_and_samples() {
         let app = App::load(Path::new(".")).unwrap();
         let html = app.index.static_search();

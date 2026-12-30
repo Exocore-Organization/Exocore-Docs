@@ -30,6 +30,8 @@
     if (!data || data.draft !== false || data.prerelease !== false || !TAG.test(data.tag_name)
         || compare(data.tag_name,PINNED)<0 || !Array.isArray(data.assets)) return null;
     const tag=data.tag_name, rows=[];
+    // Deliberately select exact complete installer names, never .exodelta
+    // files, manifests, debug builds or arbitrary names with a shared prefix.
     for (const [device,name,signature] of spec(tag)) {
       const matches=data.assets.filter(a => a && a.name===name);
       if (matches.length!==1) return null;

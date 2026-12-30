@@ -24,6 +24,8 @@ To read offline, open [index.html](index.html) in a browser. Keep the extracted 
 
 Match your operating system and processor before selecting an installer. For the latest published release, see [GitHub releases](https://github.com/Exocore-Organization/ExoMotion/releases/latest).
 
+**Updating an existing installation?** Read [Incremental updates](delta-updates.md) for exact-base requirements, smaller patch downloads and full-download confirmation. The table below lists complete installers, not delta patches.
+
 <div id="release-table-marker"></div>
 
 | Device | Download | Size | Publisher signature |
@@ -88,6 +90,7 @@ The pinned v1.1.3 APKs use package **com.exomotion**, version code **17**, and t
 
 | Lesson | Guide | What you will learn |
 | --- | --- | --- |
+| Update guide | [Incremental updates](delta-updates.md) | Verify and stage smaller compatible patches for Android and desktop |
 | 01 | [Installation and updates](install.md) | Choose the right installer, check the file and update safely |
 | 02 | [Your first animation](simula.md) | Edit the title in Tala or start with a blank canvas |
 | 03 | [Home and projects](projects.md) | Use the new Home, import a project and create elements |

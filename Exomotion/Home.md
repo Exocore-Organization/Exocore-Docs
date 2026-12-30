@@ -10,6 +10,8 @@
 
 Match your operating system and processor before selecting an installer. For the latest published release, see [GitHub releases](https://github.com/Exocore-Organization/ExoMotion/releases/latest).
 
+**Updating an existing installation?** Read [Incremental updates](delta-updates.md) for exact-base requirements, smaller patch downloads and full-download confirmation. The table below lists complete installers, not delta patches.
+
 <div id="release-table-marker"></div>
 
 | Device | Download | Size | Publisher signature |

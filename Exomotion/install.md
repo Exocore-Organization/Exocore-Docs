@@ -36,7 +36,7 @@ The scan prompt varies by phone. Google may receive app details for analysis. Re
 
 Use **amd64** on 64-bit Intel or AMD systems and **i386** on 32-bit x86 systems. This release has no ARM Linux package.
 
-1. Open the DEB in your system’s software installer. Check for **exomotion** version **1.1.3-1**.
+1. Open the DEB in your system’s software installer. Check for the **exomotion** package and the version corresponding to the official release you downloaded.
 2. Review the dependencies. Your system may need internet access to install FFmpeg, graphics and audio libraries.
 3. If the installer reports unmet dependencies, check your distribution version. The package requires libc6 2.39 or later and libasound2t64. Avoid forcing replacements for system libraries.
 4. Open **ExoMotion** from the app menu.
@@ -47,7 +47,7 @@ In the file properties, look for **Checksums** or **Hash** and select **SHA-256*
 
 ## Update the app
 
-Open **Home → Settings → Check for updates**. Choose **Later** to finish your work. On Android v1.1.2 or later, **Update Now** downloads the matching official APK inside ExoMotion; desktop still opens the official release page.
+Open **Home → Settings → Check for updates**. Choose **Later** to finish your work. On Android v1.1.2 and v1.1.3, **Update Now** downloads the matching official full APK inside ExoMotion. In those older desktop versions, it opens the official release page. The planned v1.1.4 delta-aware updater adds verified incremental updates for compatible source/target pairs; see [Incremental updates](delta-updates.md) for Android and desktop.
 
 | [Desktop ↗](images/desktop/settings.webp) | [Mobile ↗](images/mobile/settings.webp) |
 | :---: | :---: |
@@ -61,7 +61,7 @@ Open **Home → Settings → Check for updates**. Choose **Later** to finish you
 2. Allow notifications if desired. ExoMotion uses the installed ABI, downloads over HTTPS, checks the published SHA-256 digest, verifies package name, newer version code and matching certificate, and stages the installer.
 3. Allow installation from ExoMotion only when Android asks. Confirm the system installation prompt yourself. Silent installation is not supported.
 4. Reopen ExoMotion after Android replaces the app. The APK staging file is cleaned up after completion. Do not uninstall just to update; if a signing or ABI mismatch is reported, stop.
-5. Keep enough internal storage for twice the APK size plus 32 MiB (about 125 MiB for this release; 150 MiB is a practical margin).
+5. Keep enough internal storage for twice the full APK size plus 32 MiB. Delta-aware builds also need room for the downloaded patch; see the [storage guidance](delta-updates.md#android).
 
 The v1.1.3 release assets and updater metadata were verified, but the full handset update/relaunch and persistent storage permission flow have not been device-tested. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
 
