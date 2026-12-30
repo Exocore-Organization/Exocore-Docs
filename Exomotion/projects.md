@@ -1,5 +1,3 @@
-**English** · [Tagalog](tl/projects.md)
-
 <img src="assets/logo.png" width="38" align="left" alt="ExoMotion">
 
 [**EXOMOTION**](README.md)　 /　 [Guide](README.md#guide)　 /　 [Screenshots](gallery.md)
@@ -10,9 +8,9 @@
 
 Choose **Open Sample Project** to explore a finished edit. To start from scratch, tap **+** on a phone or **Create New** on desktop. Pick **9:16** for a phone screen, **16:9** for a landscape video or the pencil for custom dimensions.
 
-| [Desktop ↗](images/desktop/home.webp) | [Mobile ↗](images/mobile/home.webp) |
+| [Desktop ↗](images/desktop/home-v113.webp) | [Mobile ↗](images/mobile/home-v113.webp) |
 | :---: | :---: |
-| [<img src="images/desktop/home.webp" width="640" alt="Desktop · Start a new project or open a sample from Home.">](images/desktop/home.webp) | [<img src="images/mobile/home.webp" width="188" alt="Mobile · Start a new project or open a sample from Home.">](images/mobile/home.webp) |
+| [<img src="images/desktop/home-v113.webp" width="640" alt="Desktop · Start a new project or open a sample from Home.">](images/desktop/home-v113.webp) | [<img src="images/mobile/home-v113.webp" width="188" alt="Mobile · Start a new project or open a sample from Home.">](images/mobile/home-v113.webp) |
 
 *Start a new project or open a sample from Home.*
 
@@ -24,17 +22,11 @@ Choose **Auto from photo or video** to match existing footage. Clear **Add as th
 
 *Try a lesson in Getting Started, then repeat one move in your own project.*
 
-## Customize a template
+## Official links and templates
 
-1. Open **Templates → View all**. Choose **Magnetic • ILLIT** and open an editable copy.
-2. Select a group and choose **Edit Group** to see how the words and shapes line up.
-3. Replace one word and play the section before changing the next group.
+The Home page includes the Exocore website, YouTube, Facebook, TikTok and Discord. These links open the official external destinations. Use the website for guides and the [live download page](Home.md) for releases.
 
-| [Desktop ↗](images/desktop/templates.webp) | [Mobile ↗](images/mobile/templates.webp) |
-| :---: | :---: |
-| [<img src="images/desktop/templates.webp" width="640" alt="Desktop · Use Upload beside Project ZIP to open a project someone shared with you.">](images/desktop/templates.webp) | [<img src="images/mobile/templates.webp" width="188" alt="Mobile · Use Upload beside Project ZIP to open a project someone shared with you.">](images/mobile/templates.webp) |
-
-*Use Upload beside Project ZIP to open a project someone shared with you.*
+The built-in template gallery is intentionally empty in v1.1.3. Existing saved copies and projects are not removed. To use a shared example, download a trusted Project ZIP and open **Projects → Import ZIP**, or use the Project ZIP upload option. Keep the archive intact and inspect its layers and media before editing.
 
 ## Create a reusable element
 

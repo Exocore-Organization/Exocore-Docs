@@ -2,35 +2,7 @@ use percent_encoding::percent_decode_str;
 use pulldown_cmark::{Options, Parser, html};
 use std::{fmt::Write, fs, io, path::Path};
 
-const TAGALOG: &[(&str, &str)] = &[
-    ("", "Gabay sa pag-edit"),
-    ("install", "Pag-install at pag-update"),
-    ("simula", "Unang animation"),
-    ("projects", "Home at Projects"),
-    ("media", "Media at tunog"),
-    ("drawing", "Text, drawing at kulay"),
-    ("timeline", "Layers at timeline"),
-    ("animation", "Galaw at keyframes"),
-    ("null", "Null at camera"),
-    ("effects", "Effects at presets"),
-    ("directory", "Hanapan ng effects"),
-    ("studio", "3D Studio"),
-    ("flight", "3D animation at camera"),
-    ("preview", "Preview at performance"),
-    ("export", "Export at backup"),
-    ("ai", "AI editing sa MCP"),
-    ("help", "Quick help"),
-    ("gallery", "Screenshot gallery"),
-    ("download", "Download"),
-];
-const TL_GROUPS: &[(usize, &str)] = &[
-    (0, "Simula"),
-    (4, "Editor"),
-    (11, "3D Studio"),
-    (13, "Iba pang gabay"),
-];
-
-const ENGLISH: &[(&str, &str)] = &[
+pub(crate) const ENGLISH: &[(&str, &str)] = &[
     ("", "Editing guide"),
     ("install", "Installation and updates"),
     ("simula", "Your first animation"),
@@ -41,6 +13,7 @@ const ENGLISH: &[(&str, &str)] = &[
     ("animation", "Motion and keyframes"),
     ("null", "Nulls and cameras"),
     ("effects", "Effects and presets"),
+    ("custom-effects", "Custom effects and SDK"),
     ("directory", "Effect directory"),
     ("studio", "3D Studio"),
     ("flight", "3D animation and camera"),
@@ -54,33 +27,9 @@ const ENGLISH: &[(&str, &str)] = &[
 const EN_GROUPS: &[(usize, &str)] = &[
     (0, "Getting started"),
     (4, "Editor"),
-    (11, "3D Studio"),
-    (13, "More guides"),
+    (12, "3D Studio"),
+    (14, "More guides"),
 ];
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-pub enum Language {
-    #[default]
-    English,
-    Tagalog,
-}
-impl Language {
-    fn text(self, en: &'static str, tl: &'static str) -> &'static str {
-        match self {
-            Self::English => en,
-            Self::Tagalog => tl,
-        }
-    }
-    fn lessons(self) -> &'static [(&'static str, &'static str)] {
-        match self {
-            Self::English => ENGLISH,
-            Self::Tagalog => TAGALOG,
-        }
-    }
-    fn prefix(self) -> &'static str {
-        self.text("", "/tl")
-    }
-}
 
 fn escape(s: &str) -> String {
     s.replace('&', "&amp;")
@@ -89,33 +38,13 @@ fn escape(s: &str) -> String {
         .replace('"', "&quot;")
 }
 
-fn layout(
-    lang: Language,
-    path: &str,
-    title: &str,
-    body: &str,
-    motion: bool,
-    query: &str,
-) -> String {
-    let alternate = format!("{}{path}", lang.text("/tl", ""));
-    let mut html = include_str!("../templates/layout.html")
-        .replace("{{lang}}", lang.text("en", "tl"))
-        .replace("{{other}}", lang.text("tl", "en"))
-        .replace(
-            "{{skip}}",
-            lang.text("Skip to content", "Pumunta sa nilalaman"),
-        )
-        .replace(
-            "{{search}}",
-            lang.text("Search the guides", "Hanapin sa mga gabay"),
-        )
-        .replace("{{placeholder}}", lang.text("Search", "Hanapin"))
-        .replace(
-            "{{github}}",
-            lang.text("Exocore on GitHub", "Exocore sa GitHub"),
-        )
-        .replace("{{soon}}", lang.text("Coming soon", "Abangan"))
-        .replace("{{language}}", lang.text("Tagalog", "English"))
+fn layout(title: &str, body: &str, motion: bool, query: &str) -> String {
+    let script = if body.contains("data-release-version") || body.contains("release-table-marker") {
+        r#"<script defer src="/public/releases.js"></script>"#
+    } else {
+        ""
+    };
+    include_str!("../templates/layout.html")
         .replace("{{title}}", &escape(title))
         .replace(
             "{{icon}}",
@@ -125,41 +54,15 @@ fn layout(
                 "/public/exocore.svg"
             },
         )
-        .replace("{{body}}", body);
-    // Localize navigation only. Both editions share media, fonts and the offline archive.
-    if lang == Language::Tagalog {
-        // Only the explicitly registered guide and search routes have translated versions.
-        let mut localized = String::with_capacity(html.len());
-        let mut links = html.split("href=\"/");
-        localized.push_str(links.next().unwrap());
-        for tail in links {
-            localized.push_str("href=\"/");
-            if tail.starts_with('"')
-                || tail.starts_with("exoflow")
-                || tail.starts_with("exollmai")
-                || tail.starts_with("search?")
-                || (tail.starts_with("exomotion/")
-                    && !tail.starts_with("exomotion/assets/")
-                    && !tail.starts_with("exomotion/images/"))
-            {
-                localized.push_str("tl/");
-            }
-            localized.push_str(tail);
-        }
-        html = localized.replace(r#"action="/search""#, r#"action="/tl/search""#);
-    }
-    html.replace("{{switch}}", &escape(&alternate))
+        .replace("{{body}}", body)
         .replace("{{query}}", &escape(query))
+        .replace("{{release_script}}", script)
 }
 
-pub fn missing(lang: Language) -> String {
-    let heading = lang.text("Page not found", "Hindi makita ang pahina");
-    let back = lang.text("Back to guides", "Bumalik sa mga gabay");
+pub fn missing() -> String {
     layout(
-        lang,
-        "/",
         "404",
-        &format!(r#"<section class="notice"><h1>{heading}</h1><a href="/">← {back}</a></section>"#),
+        r#"<section class="notice"><h1>Page not found</h1><a href="/">← Back to guides</a></section>"#,
         false,
         "",
     )
@@ -168,7 +71,6 @@ pub fn missing(lang: Language) -> String {
 #[derive(Default)]
 pub struct Index {
     entries: Vec<Entry>,
-    lang: Language,
 }
 struct Entry {
     title: String,
@@ -221,25 +123,19 @@ impl Index {
                 3
             }
         });
-        let lang = self.lang;
-        let guides = lang.text("Product guides", "Mga gabay");
-        let label = lang.text("Search the guides", "Hanapin sa mga gabay");
-        let found = lang.text(
-            if hits.len() == 1 {
-                "result for"
-            } else {
-                "results for"
-            },
-            "resulta para sa",
-        );
+        let guides = "Product guides";
+        let label = "Search the guides";
+        let found = if hits.len() == 1 {
+            "result for"
+        } else {
+            "results for"
+        };
         let mut body = format!(
             r#"<section class="notice results"><a href="/">← {guides}</a><h1>{label}</h1><p>{} {found} “{{{{query}}}}”</p>"#,
             hits.len()
         );
         if hits.is_empty() {
-            let hint = lang.text("Try", "Subukan ang");
-            let or = lang.text("or", "o");
-            write!(body,r#"<p>{hint} <a href="/search?q=Null">Null</a>, <a href="/search?q=blur">blur</a> {or} <a href="/search?q=camera">camera</a>.</p>"#).unwrap();
+            body.push_str(r#"<p>Try <a href="/search?q=Null">Null</a>, <a href="/search?q=blur">blur</a> or <a href="/search?q=camera">camera</a>.</p>"#);
         }
         for e in hits {
             write!(
@@ -252,11 +148,7 @@ impl Index {
             .unwrap();
         }
         body.push_str("</section>");
-        let path = format!(
-            "/search?q={}",
-            percent_encoding::utf8_percent_encode(&term, percent_encoding::NON_ALPHANUMERIC)
-        );
-        layout(lang, &path, label, &body, false, &term)
+        layout(label, &body, false, &term)
     }
 }
 
@@ -267,15 +159,12 @@ fn slug(s: &str) -> String {
         .collect::<String>()
         .replace(' ', "-")
 }
-fn sidebar(current: usize, lang: Language) -> String {
-    let lessons = lang.text("Lessons", "Mga aralin");
-    let repo = lang.text("ExoMotion on GitHub", "ExoMotion sa GitHub");
-    let groups = match lang {
-        Language::English => EN_GROUPS,
-        Language::Tagalog => TL_GROUPS,
-    };
+fn sidebar(current: usize) -> String {
+    let lessons = "Lessons";
+    let repo = "ExoMotion on GitHub";
+    let groups = EN_GROUPS;
     let mut items = String::new();
-    for (i, (path, label)) in lang.lessons().iter().enumerate() {
+    for (i, (path, label)) in ENGLISH.iter().enumerate() {
         if let Some((_, group)) = groups.iter().find(|(n, _)| *n == i) {
             write!(items, "<small>{group}</small>").unwrap();
         }
@@ -287,24 +176,21 @@ fn sidebar(current: usize, lang: Language) -> String {
         write!(items, r#"<a{active} href="/exomotion/{path}">{label}</a>"#).unwrap();
     }
     format!(
-        r#"<aside><a class="product-id" href="/exomotion/"><img width="36" height="36" src="/exomotion/assets/logo.png" alt="">ExoMotion <small>1.1.0</small></a>
+        r#"<aside><a class="product-id" href="/exomotion/"><img width="36" height="36" src="/exomotion/assets/logo.png" alt="">ExoMotion <small>1.1.3</small></a>
     <details><summary>{lessons}</summary><nav>{items}</nav></details>
     <nav class="side">{items}</nav><a class="repo" href="https://github.com/Exocore-Organization/ExoMotion">{repo} ↗</a></aside>"#
     )
 }
 
-fn reader(i: usize, body: &str, lang: Language) -> String {
+fn reader(i: usize, body: &str) -> String {
     let mut html = format!(
         r#"<div class="reader">{}<article class="lesson-{}">{}<nav class="pager">"#,
-        sidebar(i, lang),
-        lang.lessons()[i].0,
+        sidebar(i),
+        ENGLISH[i].0,
         body
     );
-    for (idx, arrow) in [
-        (i.checked_sub(1), lang.text("← Previous", "← Nakaraan")),
-        (Some(i + 1), lang.text("Next →", "Susunod →")),
-    ] {
-        if let Some((url, name)) = idx.and_then(|n| lang.lessons().get(n)) {
+    for (idx, arrow) in [(i.checked_sub(1), "← Previous"), (Some(i + 1), "Next →")] {
+        if let Some((url, name)) = idx.and_then(|n| ENGLISH.get(n)) {
             write!(
                 html,
                 r#"<a href="/exomotion/{url}"><small>{arrow}</small>{name}</a>"#
@@ -313,14 +199,7 @@ fn reader(i: usize, body: &str, lang: Language) -> String {
         }
     }
     html.push_str("</nav></article></div>");
-    layout(
-        lang,
-        &format!("/exomotion/{}", lang.lessons()[i].0),
-        lang.lessons()[i].1,
-        &html,
-        true,
-        "",
-    )
+    layout(ENGLISH[i].1, &html, true, "")
 }
 
 // Markdown pages are trusted, local manuals. Only their chapter bodies are used.
@@ -331,7 +210,12 @@ fn figure(n: &str, caption: &str, number: usize) -> String {
         r#"<figure><input type="radio" id="d{number}" name="view{number}" checked><label for="d{number}">Desktop</label>
     <input type="radio" id="m{number}" name="view{number}"><label for="m{number}">Mobile</label>"#
     );
-    for (mode, w, h) in [("desktop", 1320, 820), ("mobile", 428, 910)] {
+    let sizes = if n.ends_with("-v113") {
+        [("desktop", 1280, 800), ("mobile", 360, 780)]
+    } else {
+        [("desktop", 1320, 820), ("mobile", 428, 910)]
+    };
+    for (mode, w, h) in sizes {
         let src = format!("/exomotion/images/{mode}/{n}.webp");
         write!(html,r#"<a class="{mode}" href="{src}"><img alt="{caption}" src="{src}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>"#).unwrap();
     }
@@ -340,8 +224,7 @@ fn figure(n: &str, caption: &str, number: usize) -> String {
 }
 
 fn manual(src: &str, i: usize, index: &mut Index) -> String {
-    let lang = index.lang;
-    let (name, title) = lang.lessons()[i];
+    let (name, title) = ENGLISH[i];
     let url = format!("/exomotion/{name}");
     let src = src
         .split_once(if name == "download" {
@@ -413,7 +296,7 @@ fn manual(src: &str, i: usize, index: &mut Index) -> String {
         .replace("href=\"images/", "href=\"/exomotion/images/")
         .replace("<table>", "<div class=\"table\"><table>")
         .replace("</table>", "</table></div>");
-    for (slug, _) in lang.lessons() {
+    for (slug, _) in ENGLISH {
         body = body.replace(
             &format!("href=\"{slug}.md"),
             &format!("href=\"/exomotion/{slug}"),
@@ -423,64 +306,38 @@ fn manual(src: &str, i: usize, index: &mut Index) -> String {
 }
 
 type Pages = Vec<(String, String)>;
-pub fn pages(root: &Path, lang: Language) -> io::Result<(Pages, Index)> {
-    let guides = lang.text("Product guides", "Mga gabay");
-    let soon = lang.text("Coming soon", "Abangan");
-    let repo = lang.text("Exocore on GitHub", "Exocore sa GitHub");
-    let folder = root.join(lang.text("Exomotion", "Exomotion/tl"));
+pub fn pages(root: &Path) -> io::Result<(Pages, Index)> {
+    let guides = "Product guides";
+    let soon = "Coming soon";
+    let repo = "Exocore on GitHub";
+    let folder = root.join("Exomotion");
     let mut pages = vec![(
         "/".into(),
-        layout(
-            lang,
-            "/",
-            guides,
-            lang.text(
-                include_str!("../templates/home.html"),
-                include_str!("../templates/home.tl.html"),
-            ),
-            false,
-            "",
-        ),
+        layout(guides, include_str!("../templates/home.html"), false, ""),
     )];
-    let mut index = Index {
-        lang,
-        entries: Vec::new(),
-    };
+    let mut index = Index::default();
     for (id, title, icon, desc) in [
         (
             "exoflow",
             "ExoFlow",
             "terminal",
-            lang.text(
-                "An AI coding assistant for the terminal.",
-                "AI coding assistant para sa terminal.",
-            ),
+            "An AI coding assistant for the terminal.",
         ),
         (
             "exollmai",
             "ExoLlmAI",
             "exollmai",
-            lang.text(
-                "A local gateway for managing AI models and providers.",
-                "Lokal na gateway para sa pamamahala ng mga AI model at provider.",
-            ),
+            "A local gateway for managing AI models and providers.",
         ),
     ] {
-        let note = lang.text(
-            "We’re preparing the guides for",
-            "Inihahanda pa ang mga gabay para sa",
-        );
         let body = format!(
-            r#"<section class="notice"><a href="/">← {guides}</a><img src="/public/{icon}.svg" width="72" height="72" alt=""><h1>{title}</h1><p>{desc}</p><h2>{soon}</h2><p>{note} {title}.</p><a href="https://github.com/Exocore-Organization">{repo} ↗</a></section>"#
+            r#"<section class="notice"><a href="/">← {guides}</a><img src="/public/{icon}.svg" width="72" height="72" alt=""><h1>{title}</h1><p>{desc}</p><h2>{soon}</h2><p>We're preparing the guides for {title}.</p><a href="https://github.com/Exocore-Organization">{repo} ↗</a></section>"#
         );
         index.add(title, &format!("/{id}"), soon, desc);
-        pages.push((
-            format!("/{id}"),
-            layout(lang, &format!("/{id}"), title, &body, false, ""),
-        ));
+        pages.push((format!("/{id}"), layout(title, &body, false, "")));
     }
     let mut lessons = String::new();
-    for (i, (slug, title)) in lang.lessons().iter().enumerate().skip(1) {
+    for (i, (slug, title)) in ENGLISH.iter().enumerate().skip(1) {
         let url = format!("/exomotion/{slug}");
         let filename = if *slug == "download" { "Home" } else { slug };
         let src = fs::read_to_string(folder.join(format!("{filename}.md")))?
@@ -505,40 +362,86 @@ pub fn pages(root: &Path, lang: Language) -> io::Result<(Pages, Index)> {
             ),
         );
         let body = manual(&src, i, &mut index);
-        pages.push((url, reader(i, &body, lang)));
+        pages.push((url, reader(i, &body)));
     }
-    index.add(
-        "ExoMotion",
-        "/exomotion/",
-        lang.lessons()[0].1,
-        "tala kaway",
-    );
-    let intro = lang
-        .text(
-            include_str!("../templates/overview.html"),
-            include_str!("../templates/overview.tl.html"),
-        )
-        .replace("{{lessons}}", &lessons);
-    pages.push(("/exomotion/".into(), reader(0, &intro, lang)));
-    for (path, _) in &mut pages {
-        path.insert_str(0, lang.prefix());
-    }
+    index.add("ExoMotion", "/exomotion/", ENGLISH[0].1, "tala kaway");
+    let intro = include_str!("../templates/overview.html").replace("{{lessons}}", &lessons);
+    pages.push(("/exomotion/".into(), reader(0, &intro)));
     Ok((pages, index))
 }
 
 // A search page carries just its own language's index. Lessons stay script-free.
 impl Index {
     pub fn static_search(&self) -> String {
-        let lang = self.lang;
-        let title = lang.text("Search the guides", "Hanapin sa mga gabay");
+        let title = "Search the guides";
         let mut body = format!(
             r#"<section class="notice results"><a href="/">← {}</a><h1>{title}</h1><p id="summary" aria-live="polite"></p><div id="matches">"#,
-            lang.text("Product guides", "Mga gabay")
+            "Product guides"
         );
         for entry in &self.entries {
             write!(body,r#"<a class="result" href="{}" data-terms="{}"><small>{}</small><strong>{}</strong></a>"#,escape(&entry.url),escape(&entry.keywords),escape(&entry.context),escape(&entry.title)).unwrap();
         }
         body.push_str(r#"</div></section><script defer src="/public/search.js"></script>"#);
-        layout(lang, "/search", title, &body, false, "")
+        layout(title, &body, false, "")
     }
+}
+
+// Generate the English-only offline index from the exact same Markdown as the website.
+pub fn offline(root: &Path) -> io::Result<String> {
+    fn rewrite(body: String, chapter: &str) -> String {
+        let mut s = body
+            .replace("/exomotion/assets/", "assets/")
+            .replace("/exomotion/images/", "images/");
+        // Chapter IDs and figure controls are unique across the combined offline page.
+        for attr in ["id", "for", "name"] {
+            s = s.replace(&format!(" {attr}=\""), &format!(" {attr}=\"{chapter}-"));
+        }
+        // Intra-chapter links (such as the effect directory categories) share the same prefix.
+        s = s.replace("href=\"#", &format!("href=\"#{chapter}-"));
+        for (slug, _) in ENGLISH.iter().rev() {
+            let target = if slug.is_empty() { "README" } else { slug };
+            // Exact guide route and its fragments.
+            s = s.replace(
+                &format!("href=\"/exomotion/{slug}#"),
+                &format!("href=\"#{target}-"),
+            );
+            s = s.replace(
+                &format!("href=\"/exomotion/{slug}\""),
+                &format!("href=\"#{target}\""),
+            );
+        }
+        s
+    }
+    let mut nav = String::new();
+    let mut articles = String::new();
+    let mut index = Index::default();
+    for (i, (slug, title)) in ENGLISH.iter().enumerate() {
+        let id = if slug.is_empty() { "README" } else { slug };
+        write!(nav, r##"<a href="#{id}">{i:02} · {}</a>"##, escape(title)).unwrap();
+        if i == 0 {
+            articles.push_str(r##"<article id="README"><div class="eyebrow">OFFLINE EDITION · v1.1.3</div><h1>ExoMotion Editing Guide</h1><p>Learn with step-by-step English lessons and the existing practice projects. Open trusted project ZIPs in ExoMotion. The new app includes the full-page custom Effect Studio, expanded GLB/glTF imports, and in-app Android updates.</p><p><a class="offline-download" href="#download">Verified v1.1.3 downloads</a> · <a href="https://exocore-docs.vercel.app/exomotion/download">Live latest-release checker (online)</a></p><h2 id="README-guide">Lessons</h2>"##);
+            for (slug, label) in ENGLISH.iter().skip(1) {
+                write!(
+                    articles,
+                    r##"<p><a href="#{slug}">{}</a></p>"##,
+                    escape(label)
+                )
+                .unwrap();
+            }
+            articles.push_str("</article>");
+            continue;
+        }
+        let filename = if *slug == "download" { "Home" } else { slug };
+        let src = fs::read_to_string(root.join("Exomotion").join(format!("{filename}.md")))?;
+        index.add(title, &format!("/exomotion/{slug}"), "ExoMotion", "");
+        let body = rewrite(manual(&src, i, &mut index), id);
+        if id == "download" {
+            articles.push_str("<span id=\"README-download\"></span><span id=\"Home\"></span>");
+        }
+        write!(articles, r##"<article id="{id}">{body}</article>"##).unwrap();
+    }
+    Ok(format!(
+        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ExoMotion · English Offline Guide</title><link rel="icon" href="assets/logo.png"><style>{}</style></head><body><header><div><img src="assets/logo.png" alt=""><strong>ExoMotion · v1.1.3</strong><a href="#download">Download</a><details class="jump"><summary>Lessons</summary><nav>{nav}</nav></details></div></header><div class="wrap"><aside>{nav}</aside><main>{articles}</main></div></body></html>"##,
+        include_str!("../templates/offline.css")
+    ))
 }

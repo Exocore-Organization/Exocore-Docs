@@ -178,3 +178,11 @@ td:first-child{display:block;color:white;font-weight:600}.lesson-directory td{di
 .gimbal small{font-weight:600;color:var(--muted)}
 .gimbal a{display:inline-block;margin-right:12px;padding:5px 0;font-size:14px}
 @media(max-width:580px){.gimbal{display:block}.gimbal video{width:100%;aspect-ratio:16/10;margin-bottom:12px}}
+
+/* Current release and feature sections use the existing dark Exocore palette. */
+.release-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;padding:20px;margin:24px 0;border:1px solid rgba(135,170,171,.26);border-radius:14px;background:rgba(119,170,164,.055)}
+.release-feature h2{margin:6px 0 10px}.release-feature a img{display:block;border-radius:9px;width:100%;height:auto}
+.release-refresh{font:inherit;font-size:13px;font-weight:650;padding:9px 14px;border:1px solid currentColor;border-radius:7px;color:var(--accent,#39dcb1);background:transparent;cursor:pointer}
+.release-refresh:hover{background:rgba(49,222,181,.1)}
+#release-status{padding:11px 14px;border-radius:8px;border:1px solid rgba(49,222,181,.32);background:rgba(49,222,181,.065);font-size:14px}
+@media(max-width:760px){.release-feature{grid-template-columns:1fr;padding:14px;gap:14px}}

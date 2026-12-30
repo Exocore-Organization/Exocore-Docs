@@ -13,7 +13,7 @@ use std::{
 use tiny_http::{Header, Method, Request, Response, Server, StatusCode};
 
 const HTML: &str = "text/html; charset=utf-8";
-const BUNDLE: &str = "Exomotion-guide-v1.1.0.zip";
+const BUNDLE: &str = concat!("Exomotion-guide-v", env!("CARGO_PKG_VERSION"), ".zip");
 
 struct Page {
     plain: Vec<u8>,
@@ -40,7 +40,6 @@ struct App {
     pages: HashMap<String, Page>,
     assets: HashMap<String, Asset>,
     index: site::Index,
-    tl_index: site::Index,
 }
 
 fn header(key: &str, value: &str) -> Header {
@@ -83,7 +82,7 @@ fn send(
     headers.extend([
         header("X-Content-Type-Options","nosniff"),
         header("Referrer-Policy","no-referrer"),
-        header("Content-Security-Policy","default-src 'self'; script-src 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"),
+        header("Content-Security-Policy","default-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"),
     ]);
     req.respond(
         Response::new(StatusCode(status), headers, data, Some(len), None)
@@ -175,16 +174,32 @@ fn asset(req: Request, a: &Asset) -> io::Result<()> {
     send(req, 200, headers, file, len)
 }
 
+// Retire translated content without breaking bookmarks. Never mirror an arbitrary
+// user-supplied path into a redirect (including paths starting with //).
+fn legacy_target(path: &str) -> Option<String> {
+    match path.trim_end_matches('/') {
+        "/tl" => Some("/".into()),
+        "/tl/exomotion" => Some("/exomotion/".into()),
+        "/tl/exoflow" => Some("/exoflow".into()),
+        "/tl/exollmai" => Some("/exollmai".into()),
+        "/tl/search" => Some("/search".into()),
+        other => {
+            let lesson = other.strip_prefix("/tl/exomotion/")?;
+            site::ENGLISH
+                .iter()
+                .any(|(slug, _)| !slug.is_empty() && *slug == lesson)
+                .then(|| format!("/exomotion/{lesson}"))
+        }
+    }
+}
+
 impl App {
     fn load(root: &Path) -> io::Result<Self> {
-        let (mut pages, index) = site::pages(root, site::Language::English)?;
-        let (tl_pages, tl_index) = site::pages(root, site::Language::Tagalog)?;
-        pages.extend(tl_pages);
+        let (pages, index) = site::pages(root)?;
         let mut app = Self {
             pages: HashMap::new(),
             assets: HashMap::new(),
             index,
-            tl_index,
         };
         for (url, html) in pages {
             app.pages.insert(url, Page::new(html.into_bytes())?);
@@ -212,7 +227,9 @@ impl App {
                     Some("glb") => "model/gltf-binary",
                     Some("mp4") => "video/mp4",
                     Some("woff2") => "font/woff2",
-                    Some("zip") => "application/zip",
+                    Some("zip" | "exoplugins") => "application/zip",
+                    Some("json") => "application/json; charset=utf-8",
+                    Some("js") => "application/javascript; charset=utf-8",
                     Some("svg") => "image/svg+xml",
                     Some("txt") if item.file_name().to_string_lossy().starts_with("LICENSE-") => {
                         "text/plain; charset=utf-8"
@@ -248,11 +265,24 @@ impl App {
         let (path, query) = req.url().split_once('?').unwrap_or((req.url(), ""));
         let path = match path.trim_end_matches('/') {
             "" => "/",
-            "/tl" => "/tl/",
-            "/tl/exomotion" => "/tl/exomotion/",
             "/exomotion" => "/exomotion/",
             s => s,
         };
+        if let Some(target) = legacy_target(path) {
+            let location = if query.is_empty() || query.chars().any(char::is_control) {
+                target
+            } else {
+                format!("{target}?{query}")
+            };
+            return empty(
+                req,
+                308,
+                vec![
+                    header("Location", &location),
+                    header("Cache-Control", "public, max-age=3600"),
+                ],
+            );
+        }
         if let Some(p) = self.pages.get(path) {
             let css = path.ends_with(".css");
             return page(req, p, css);
@@ -262,9 +292,7 @@ impl App {
         }
         let (status, body) = match path {
             "/search" => (200, self.index.search(query)),
-            "/tl/search" => (200, self.tl_index.search(query)),
-            _ if path.starts_with("/tl/") => (404, site::missing(site::Language::Tagalog)),
-            _ => (404, site::missing(site::Language::English)),
+            _ => (404, site::missing()),
         };
         send(
             req,
@@ -288,6 +316,10 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         .find(|p| p.join("Exomotion/README.md").is_file())
         .unwrap_or(Path::new("."));
     let export = env::args().nth(1);
+    if export.as_deref() == Some("--refresh-offline") {
+        fs::write(root.join("Exomotion/index.html"), site::offline(root)?)?;
+        return Ok(());
+    }
     if export.is_some() || !root.join(BUNDLE).is_file() {
         export::bundle(root)?;
     }
@@ -395,7 +427,7 @@ mod guide_checks {
     fn release_and_search() {
         let app = App::load(Path::new(".")).unwrap();
         let page = std::str::from_utf8(&app.pages["/exomotion/download"].plain).unwrap();
-        assert_eq!(page.matches("/releases/download/").count(), 7);
+        assert_eq!(page.matches("/releases/download/").count(), 9);
         assert!(!page.to_lowercase().contains("debug"));
         let result = app.index.search("q=extract+audio");
         assert!(result.contains("href=\"/exomotion/media#"));
@@ -405,83 +437,84 @@ mod guide_checks {
 #[cfg(test)]
 mod language_checks {
     use super::*;
-
     #[test]
-    fn english_is_default_and_language_switches_keep_each_lesson() {
+    fn english_only_pages_and_legacy_redirects() {
         let app = App::load(Path::new(".")).unwrap();
         for (url, page) in &app.pages {
-            if url.starts_with("/tl/") || url.starts_with("/public/") {
+            if url.starts_with("/public/") {
                 continue;
             }
-            let en = std::str::from_utf8(&page.plain).unwrap();
-            let tl = std::str::from_utf8(&app.pages[&format!("/tl{url}")].plain).unwrap();
-            assert!(en.contains(r#"<html lang="en">"#));
-            assert!(tl.contains(r#"<html lang="tl">"#));
-            assert!(en.contains(&format!(r#"hreflang="tl" href="/tl{url}""#)));
-            assert!(tl.contains(&format!(r#"hreflang="en" href="{url}""#)));
-            assert_eq!(
-                en.matches("<figure>").count(),
-                tl.matches("<figure>").count(),
+            let text = std::str::from_utf8(&page.plain).unwrap();
+            assert!(text.contains(r#"<html lang="en">"#), "{url}");
+            assert!(
+                !text.contains("hreflang=") && !text.contains("Tagalog"),
                 "{url}"
             );
-            let tl = tl.replace(&format!(r#"hreflang="en" href="{url}""#), "");
-            assert!(
-                !tl.contains("href=\"/exomotion/")
-                    || tl
-                        .split("href=\"/exomotion/")
-                        .skip(1)
-                        .all(|p| p.starts_with("assets/") || p.starts_with("images/")),
+            assert_eq!(
+                legacy_target(&format!("/tl{url}")).as_deref(),
+                Some(url.as_str()),
                 "{url}"
             );
         }
-    }
-
-    #[test]
-    fn search_stays_in_the_selected_language_and_preserves_the_query() {
-        let app = App::load(Path::new(".")).unwrap();
-        let result = app.tl_index.search("q=box+blur");
-        assert!(result.contains("href=\"/tl/exomotion/directory#effect-"));
-        assert!(result.contains("href=\"/search?q=box%20blur\""));
-        assert!(result.contains("action=\"/tl/search\""));
-        let english = app.index.search("q=a%26b%22%3C");
-        assert!(english.contains("href=\"/tl/search?q=a%26b%22%3C\""));
-        assert!(english.contains("value=\"a&amp;b&quot;&lt;\""));
+        for path in [
+            "/tl//example.com",
+            "/tl/exomotion/../download",
+            "/tl/unknown",
+        ] {
+            assert!(legacy_target(path).is_none());
+        }
+        let search = app.index.search("q=a%26b%22%3C");
+        assert!(search.contains(r#"value="a&amp;b&quot;&lt;""#));
+        assert!(!search.contains("/tl/"));
     }
 }
 
 #[cfg(test)]
 mod distribution_checks {
     use super::*;
-
     #[test]
-    fn both_download_pages_point_to_the_current_release() {
+    fn download_page_has_verified_reference_and_live_lookup() {
         let app = App::load(Path::new(".")).unwrap();
         let path = format!("/releases/download/v{}/", env!("CARGO_PKG_VERSION"));
-        for url in ["/exomotion/download", "/tl/exomotion/download"] {
-            let html = std::str::from_utf8(&app.pages[url].plain).unwrap();
-            assert_eq!(html.matches(&path).count(), 7);
-            for abi in ["32bit", "64bit", "x86", "x86_64"] {
-                assert_eq!(
-                    html.matches(&format!("{path}ExoMotion-{abi}-release.apk\""))
-                        .count(),
-                    1
-                );
-            }
-            assert!(!html.contains("-debug.apk"));
+        let html = std::str::from_utf8(&app.pages["/exomotion/download"].plain).unwrap();
+        assert_eq!(html.matches(&path).count(), 9);
+        for abi in ["32bit", "64bit", "x86", "x86_64"] {
+            assert_eq!(
+                html.matches(&format!(r#"{path}ExoMotion-{abi}-release.apk""#))
+                    .count(),
+                1
+            );
         }
+        assert!(!html.contains("-debug.apk"));
+        assert!(html.contains("/public/releases.js") && html.contains("release-status"));
+        assert!(app.assets.contains_key("/public/releases.js"));
     }
     #[test]
-    fn static_search_keeps_the_language_and_samples() {
+    fn offline_index_is_generated_and_english_only() {
+        let expected = site::offline(Path::new(".")).unwrap();
+        let checked = fs::read_to_string("Exomotion/index.html").unwrap();
+        assert_eq!(checked, expected, "Run cargo run -- --refresh-offline");
+        assert!(!checked.contains("Tagalog") && !checked.contains("tl/index.html"));
+        assert!(checked.contains("Custom effects and SDK"));
+        assert!(checked.contains("ExoMotion-15-Sample-Effects.exoplugins"));
+        assert!(checked.contains("v1.1.3"));
+    }
+
+    #[test]
+    fn static_search_indexes_new_workflows_and_samples() {
         let app = App::load(Path::new(".")).unwrap();
-        for (index, prefix) in [(&app.index, ""), (&app.tl_index, "/tl")] {
-            let html = index.static_search();
-            assert!(html.contains(&format!("href=\"{prefix}/exomotion/ai#")));
-            assert!(html.contains("gimbal.glb"));
-            assert!(html.contains("/public/search.js"));
-        }
+        let html = app.index.static_search();
+        assert!(html.contains(r##"href="/exomotion/ai#"##));
+        assert!(html.contains("gimbal.glb"));
+        assert!(html.contains("/public/search.js"));
+        assert!(
+            app.index
+                .search("q=wgsl")
+                .contains("/exomotion/custom-effects")
+        );
         assert_eq!(
-            app.assets["/exomotion/assets/Gimbal.glb"].mime,
-            "model/gltf-binary"
+            app.assets["/exomotion/assets/ExoMotion-15-Sample-Effects.exoplugins"].mime,
+            "application/zip"
         );
     }
 }

@@ -1,12 +1,19 @@
-**English** · [Tagalog](tl/gallery.md)
-
 <img src="assets/logo.png" width="38" align="left" alt="ExoMotion">
 
 [**EXOMOTION**](README.md)　 /　 [Guide](README.md#guide)　 /　 [Screenshots](gallery.md)
 
 # Screenshot gallery
 
-Choose a layout to open a full-size screenshot. The mobile examples use a resized Linux window. Android system dialogs may differ.
+Choose a layout to open a full-size screenshot. The v1.1.3 captures below are native desktop and mobile-size Linux layouts; older lesson captures remain for reference. Android system dialogs may differ.
+
+## Current v1.1.3 interface
+
+| Example | Desktop | Mobile |
+| --- | --- | --- |
+| Home and official links | [Desktop ↗](images/desktop/home-v113.webp) | [Mobile ↗](images/mobile/home-v113.webp) |
+| Effects Browser and updated actions | [Desktop ↗](images/desktop/effects-browser-v113.webp) | [Mobile ↗](images/mobile/effects-browser-v113.webp) |
+| My Effects gallery | [Desktop ↗](images/desktop/my-effects-v113.webp) | [Mobile ↗](images/mobile/my-effects-v113.webp) |
+| Full-page highlighted Effect Studio | [Desktop ↗](images/desktop/effect-studio-v113.webp) | [Mobile ↗](images/mobile/effect-studio-v113.webp) |
 
 ## Installation and updates
 
@@ -32,9 +39,9 @@ Choose a layout to open a full-size screenshot. The mobile examples use a resize
 
 | Example | Desktop | Mobile |
 | --- | --- | --- |
-| Start a new project or open a sample from Home. | [Desktop ↗](images/desktop/home.webp) | [Mobile ↗](images/mobile/home.webp) |
+| Start a new project or open a sample from Home. | [Desktop ↗](images/desktop/home-v113.webp) | [Mobile ↗](images/mobile/home-v113.webp) |
 | Try a lesson in Getting Started, then repeat one move in your own project. | [Desktop ↗](images/desktop/tutorials.webp) | [Mobile ↗](images/mobile/tutorials.webp) |
-| Use Upload beside Project ZIP to open a project someone shared with you. | [Desktop ↗](images/desktop/templates.webp) | [Mobile ↗](images/mobile/templates.webp) |
+| Historical template gallery (v1.0.0; built-in templates are now removed). | [Desktop ↗](images/desktop/templates.webp) | [Mobile ↗](images/mobile/templates.webp) |
 | Find saved artwork in Projects under Elements. | [Desktop ↗](images/desktop/elements.webp) | [Mobile ↗](images/mobile/elements.webp) |
 | Choose Element for a standalone design or Project for a full video. | [Desktop ↗](images/desktop/element-new.webp) | [Mobile ↗](images/mobile/element-new.webp) |
 | Search narrows the list of projects included in Select all. | [Desktop ↗](images/desktop/projects.webp) | [Mobile ↗](images/mobile/projects.webp) |

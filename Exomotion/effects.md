@@ -1,5 +1,3 @@
-**English** · [Tagalog](tl/effects.md)
-
 <img src="assets/logo.png" width="38" align="left" alt="ExoMotion">
 
 [**EXOMOTION**](README.md)　 /　 [Guide](README.md#guide)　 /　 [Screenshots](gallery.md)
@@ -7,6 +5,10 @@
 # Effects and presets
 
 In Tala, select **Buwan** and move the playhead into the layer. Try softening the circle while keeping the title sharp.
+
+## What's new in v1.1.3
+
+The Effect Browser has **All**, **My effects** and **Built-in** tabs, search, favorites, and the Create and Import actions. The full-page Effect Studio opens a syntax-highlighted WGSL code editor with Controls, Shader and Metadata tabs. You can compile, inspect a real before/after preview, and save a portable custom effect. Start with the [custom effects guide](custom-effects.md).
 
 ## Try an effect on your layer
 
@@ -16,11 +18,11 @@ In Tala, select **Buwan** and move the playhead into the layer. Try softening th
 
 *Open Effects → Add Effect. Existing effects appear in the order they run.*
 
-| [Desktop ↗](images/desktop/browser.webp) | [Mobile ↗](images/mobile/browser.webp) |
+| [Desktop ↗](images/desktop/effects-browser-v113.webp) | [Mobile ↗](images/mobile/effects-browser-v113.webp) |
 | :---: | :---: |
-| [<img src="images/desktop/browser.webp" width="640" alt="Desktop · Search by name, browse a category or open your favorites.">](images/desktop/browser.webp) | [<img src="images/mobile/browser.webp" width="188" alt="Mobile · Search by name, browse a category or open your favorites.">](images/mobile/browser.webp) |
+| [<img src="images/desktop/effects-browser-v113.webp" width="640" alt="Desktop · Search or filter All, My effects and Built-in. Custom effects appear first.">](images/desktop/effects-browser-v113.webp) | [<img src="images/mobile/effects-browser-v113.webp" width="188" alt="Mobile · Search or filter All, My effects and Built-in. Custom effects appear first.">](images/mobile/effects-browser-v113.webp) |
 
-*Search by name, browse a category or open your favorites.*
+*Search or filter All, My effects and Built-in. Custom effects appear first.*
 
 | [Desktop ↗](images/desktop/blur.webp) | [Mobile ↗](images/mobile/blur.webp) |
 | :---: | :---: |
@@ -76,7 +78,7 @@ Open **Layer Options → Save Preset** and name your style. Select another layer
 
 *Open Template from Add to browse styles while editing.*
 
-Explore [templates on Home](projects.md) for complete projects or look up individual tools in the [effect directory](directory.md).
+Import a trusted saved Project ZIP from [Home and projects](projects.md) or look up individual tools in the [effect directory](directory.md).
 
 ---
 

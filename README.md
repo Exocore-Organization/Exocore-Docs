@@ -2,25 +2,29 @@
 
 # Exocore Docs
 
-[Read in English](https://exocore-docs.vercel.app/) · [Basahin sa Tagalog](https://exocore-docs.vercel.app/tl/)
+[Open the English documentation website](https://exocore-docs.vercel.app/)
 
-## ExoMotion 1.1.0
+## ExoMotion v1.1.3
 
-Learn one edit at a time. Watch a clip, open its project ZIP in **Projects → Import ZIP**, then follow the lesson on desktop or mobile.
+Learn with editable projects, native desktop/mobile-size screenshots and step-by-step guides. [Latest downloads](https://exocore-docs.vercel.app/exomotion/download) automatically check the official GitHub release. [GitHub releases](https://github.com/Exocore-Organization/ExoMotion/releases/latest) is the authoritative source.
 
-| Project | What you’ll practice | Lesson | Files |
-| --- | --- | --- | --- |
-| Tala | Move a title with a Null | [English](Exomotion/simula.md) · [Tagalog](Exomotion/tl/simula.md) | [Watch](Exomotion/assets/Tala.mp4) · [Edit](Exomotion/assets/Tala.zip) |
-| Kaway | Pose an arm and adjust timing | [English](Exomotion/flight.md) · [Tagalog](Exomotion/tl/flight.md) | [Watch](Exomotion/assets/Kaway.mp4) · [Edit](Exomotion/assets/Kaway.zip) |
-| Gimbal | Animate a 3D model and camera using MCP | [English](Exomotion/ai.md) · [Tagalog](Exomotion/tl/ai.md) | [Watch](Exomotion/assets/Gimbal.mp4) · [Edit](Exomotion/assets/Gimbal.zip) · [GLB](Exomotion/assets/Gimbal.glb) |
+- [Home and projects](Exomotion/projects.md): new official links, clean template browser.
+- [Installation and in-app updates](Exomotion/install.md).
+- [Effects and presets](Exomotion/effects.md) and [Custom effects SDK](Exomotion/custom-effects.md): full-page WGSL/JSON editor, 15 sample effects, editable .exoplugins, MCP integration.
+- [3D Studio](Exomotion/studio.md): expanded GLB/glTF mesh import and editable native scene animation.
+- [All lessons](Exomotion/README.md#guide) and [screenshot gallery](Exomotion/gallery.md).
 
-[Download ExoMotion](Exomotion/Home.md) · [All lessons](Exomotion/README.md) · [Lahat ng aralin](Exomotion/tl/README.md) · [Desktop and mobile gallery](Exomotion/gallery.md)
+| Practice project | Lesson | Existing files |
+| --- | --- | --- |
+| Tala | [Move a title with a Null](Exomotion/simula.md) | [Watch](Exomotion/assets/Tala.mp4) · [Edit](Exomotion/assets/Tala.zip) |
+| Kaway | [Pose an arm and adjust timing](Exomotion/flight.md) | [Watch](Exomotion/assets/Kaway.mp4) · [Edit](Exomotion/assets/Kaway.zip) |
+| Gimbal | [Animate a 3D scene with MCP](Exomotion/ai.md) | [Watch](Exomotion/assets/Gimbal.mp4) · [Edit](Exomotion/assets/Gimbal.zip) · [GLB](Exomotion/assets/Gimbal.glb) |
 
-### Read offline
+Open trusted project ZIP files using **Projects → Import ZIP**. New interface screenshots use Linux at desktop and mobile viewport sizes; physical Android system dialogs and device performance can differ.
 
-Get the [offline guide](https://exocore-docs.vercel.app/Exomotion-guide-v1.1.0.zip), extract it and open **Exomotion/index.html** or **Exomotion/tl/index.html** in a browser. Keep the folders together. The project ZIPs inside the guide open in ExoMotion.
+### Offline guide
 
-The screenshots show ExoMotion 1.0.0 on Linux in desktop and phone-sized windows. Android system dialogs may look different.
+[Download the English offline guide](https://exocore-docs.vercel.app/Exomotion-guide-v1.1.3.zip), extract it, and open **Exomotion/index.html**. The offline version has the verified v1.1.3 installer reference; the online Downloads page checks for newer stable releases.
 
 ## More guides
 

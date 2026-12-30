@@ -1,63 +1,71 @@
-**English** · [Tagalog](tl/Home.md)
-
 <p align="center"><img src="assets/logo.png" width="84" alt="ExoMotion"></p>
 
-# ExoMotion 1.1.0
+# ExoMotion 1.1.3
 
 [Full guide](README.md#guide)　 /　 [Screenshots](gallery.md)　 /　 [Installation](install.md)
 
 ## Download
 
-Download one file from the [official Exocore release](https://github.com/Exocore-Organization/ExoMotion/releases/tag/v1.1.0). Match your operating system and processor before you install.
+<p id="release-status" aria-live="polite">Verified offline reference: <strong data-release-version>v1.1.3</strong>. The online page checks GitHub for the current stable release.</p>
+
+Match your operating system and processor before selecting an installer. For the latest published release, see [GitHub releases](https://github.com/Exocore-Organization/ExoMotion/releases/latest).
+
+<div id="release-table-marker"></div>
 
 | Device | Download | Size | Publisher signature |
 | --- | --- | ---: | --- |
-| Android · ARM 64-bit | [**ExoMotion-64bit-release.apk**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.0/ExoMotion-64bit-release.apk) | 45.0 MiB | Signed |
-| Android · ARM 32-bit | [**ExoMotion-32bit-release.apk**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.0/ExoMotion-32bit-release.apk) | 44.5 MiB | Signed |
-| Android · Intel x86_64 | [**ExoMotion-x86_64-release.apk**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.0/ExoMotion-x86_64-release.apk) | 46.1 MiB | Signed |
-| Android · Intel x86 | [**ExoMotion-x86-release.apk**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.0/ExoMotion-x86-release.apk) | 47.0 MiB | Signed |
-| Windows · x64 | [**ExoMotion.exe**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.0/ExoMotion.exe) | 45.6 MiB | Unsigned |
-| Linux · amd64 | [**exomotion_1.1.0-1_amd64.deb**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.0/exomotion_1.1.0-1_amd64.deb) | 48.5 MiB | Unsigned |
-| Linux · i386 | [**exomotion_1.1.0-1_i386.deb**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.0/exomotion_1.1.0-1_i386.deb) | 39.2 MiB | Unsigned |
+| Android · ARM 64-bit | [**ExoMotion-64bit-release.apk**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/ExoMotion-64bit-release.apk) | 44.7 MiB | Signed |
+| Android · ARM 32-bit | [**ExoMotion-32bit-release.apk**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/ExoMotion-32bit-release.apk) | 44.1 MiB | Signed |
+| Android · Intel x86_64 | [**ExoMotion-x86_64-release.apk**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/ExoMotion-x86_64-release.apk) | 45.8 MiB | Signed |
+| Android · Intel x86 | [**ExoMotion-x86-release.apk**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/ExoMotion-x86-release.apk) | 46.7 MiB | Signed |
+| Windows · x64 | [**ExoMotion.exe**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/ExoMotion.exe) | 45.2 MiB | Unsigned |
+| Linux · amd64 DEB | [**exomotion_1.1.3-1_amd64.deb**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/exomotion_1.1.3-1_amd64.deb) | 48.2 MiB | Unsigned |
+| Linux · i386 DEB | [**exomotion_1.1.3-1_i386.deb**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/exomotion_1.1.3-1_i386.deb) | 39.0 MiB | Unsigned |
+| Linux · amd64 standalone | [**exomotion-linux-amd64**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/exomotion-linux-amd64) | 50.2 MiB | Unsigned |
+| Linux · i386 standalone | [**exomotion-linux-i386**](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.3/exomotion-linux-i386) | 51.2 MiB | Unsigned |
 
-**Android 9 or later.** Pick ARM 64-bit for an Android system that supports arm64-v8a. Use ARM 32-bit if it only supports armeabi-v7a. A phone with a 64-bit chip can run a 32-bit system.
+**Android 9 or later.** Use the ABI your installed Android system supports, not just the processor's advertised bitness. On v1.1.2 or later, [Update Now](install.md#update-the-app) preserves your installed ABI and checks the file hash and signing identity. Android requires installation confirmation.
 
-**If Google Play Protect recommends a scan**, choose **Scan app** and wait for the result. Stop if you see a harmful app warning or a block. This version is distributed through GitHub. A scan on your phone does not grant Play Store approval. A Play Store release is planned, with no date set.
+**Keep Android Play Protect enabled.** Stop if the app is blocked or flagged as harmful. ExoMotion is distributed through its official GitHub repository; a device scan does not mean Play Store approval.
 
-**Windows and Linux.** These EXE and DEB files have no publisher signature. Verify the source and check the file before opening it. See [installation and system requirements](install.md).
+**Windows and Linux.** Verify the download and [system requirements](install.md). The published desktop packages have no publisher signature. The DEBs contain the Linux tunnel helper and desktop launcher; standalone binaries require system libraries and FFmpeg.
 
-<details>
-<summary><strong>Android signing certificate and SHA-256 checksums</strong></summary>
+<details id="release-checksums">
+<summary><strong>Expected signing certificate and SHA-256 checksums</strong></summary>
 
-All four APKs use the same signing certificate. The package name is **com.exomotion**, version code **14**.
+The pinned v1.1.3 APKs use package **com.exomotion**, version code **17**, and the existing ExoMotion signing identity. For any later release, the GitHub digest verifies file bytes, not the signer; verify the APK certificate if installing manually.
 
-**Android signing certificate SHA-256**  
+**Expected Android signing certificate SHA-256**<br>
 `fb00ee9c86255944c72dfaf08c8f66ef683ef2b081d241e46a3e7b6bfdaf10f4`
 
-**File checksums**
+<div id="release-checksum-marker"></div>
 
-Compare all 64 characters against the entry for your exact filename. A match confirms that the file has the same contents as the published download. A checksum alone cannot establish who published it.
+**ExoMotion-64bit-release.apk**<br>
+`98fa0bc5306c9044c49052a2b4e093ece7d899e6267b29f3c7d3d7d02b57dcca`
 
-**ExoMotion-64bit-release.apk**  
-`fac83c861c0edce500fd92aab8dbb52843c5af8c1f219a50c390a8a92bd0449a`
+**ExoMotion-32bit-release.apk**<br>
+`19f0bdb459d65829a3e646ce813fd769343d0d222d44e2037cbb88637e6e8bc3`
 
-**ExoMotion-32bit-release.apk**  
-`c3f9f348ac9f7f9fc196a367df603bc397b67e12ee6abfa236bffdff88a56bf9`
+**ExoMotion-x86_64-release.apk**<br>
+`baece9bb0290676975c0e718c7ac145e953246b26446037adcde0cfca6e6abe9`
 
-**ExoMotion-x86_64-release.apk**  
-`d545577535959f73eebf9c1e6379f9581ab12c7700ecabd596125429c6782f67`
+**ExoMotion-x86-release.apk**<br>
+`b07b7de24cdce8b0b17ec6f891f1865d2355f0b2afdecddd2a5cbdcfbb82f6a8`
 
-**ExoMotion-x86-release.apk**  
-`ec52da730597fd480dc05b0925717b3834a4fa30ca6f5696c9de59bb27837315`
+**ExoMotion.exe**<br>
+`aac90d295145f7118c4978f417bbbe1029f9477267196a4b0989603be7e322fc`
 
-**ExoMotion.exe**  
-`aed1f683c4624a6b0da39fc298413bb20a33cbb964c9310b3f4e0ab874f8b310`
+**exomotion_1.1.3-1_amd64.deb**<br>
+`c9eb4bdddafd18ca2385f44c52311502eaadcea1e562c669f84c48f88b1091cf`
 
-**exomotion_1.1.0-1_amd64.deb**  
-`dfd52529df4aa6e02316c995f222bfaee1dc6ec4c851ddc99f66bb312467c344`
+**exomotion_1.1.3-1_i386.deb**<br>
+`3cafd5b579ee243af4140a1b71eeec94ae5ecc2d3d7944ac4c6ddf24d54dc505`
 
-**exomotion_1.1.0-1_i386.deb**  
-`398af9c64d8b0d9e07d077d2b2acc84d65c406e5e74c71c91c8734c13beb9722`
+**exomotion-linux-amd64**<br>
+`a651b2d2df3def0977aa0ff616c35dbc508241697f205f28999c9a7bec32f27a`
+
+**exomotion-linux-i386**<br>
+`c5465e2472522e0758a20ad89a075e3fa8497f5ae72c6ec99f6b6af5507c23a3`
 
 </details>
 

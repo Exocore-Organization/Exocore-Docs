@@ -1,5 +1,3 @@
-**English** · [Tagalog](tl/studio.md)
-
 <img src="assets/logo.png" width="38" align="left" alt="ExoMotion">
 
 [**EXOMOTION**](README.md)　 /　 [Guide](README.md#guide)　 /　 [Screenshots](gallery.md)
@@ -92,9 +90,17 @@ Choose **Import model** and select related files together. Check the part count 
 | RBXL / RBXLX | A place with visible parts in Workspace. |
 | RBXM / RBXMX | A Roblox model with local OBJ or GLB files for MeshParts. |
 
-In **3D Studio → Import model**, GLB and glTF files using KHR_materials_pbrSpecularGlossiness now keep their diffuse color. Textures and gloss do not transfer. If you see a size warning, check that you opened the model picker. Include the BIN for glTF or the MTL for OBJ in the same selection.
+## Expanded GLB and glTF support (v1.1.1 and later)
 
-For OBJ, FBX, BLEND and glTF, stay within **16 MiB** and **20,000 triangles**. The built-in Blender reader allows 32 MiB after decompression. Expect geometry and basic colors. Original textures, rigs, animation and cameras may be missing. A single mesh produces one track. Separate the arms first to animate them independently.
+For standalone GLB, glTF, OBJ, FBX, and supported static BLEND meshes, the old 20,000-triangle ceiling is gone. The shared packed mesh store now supports up to **1,000,000 triangles per scene** and up to **64 MiB** source/transfer buffers, subject to available memory. The Android BLEND decompression limit remains **32 MiB**. These are safety ceilings, not a guarantee that a large model runs smoothly on every device. No silent simplification is performed.
+
+GLB/glTF recognizes triangle strips and fans, mesh quantization, validated sparse accessors, vertex colors averaged per face, `KHR_texture_transform`, and older `KHR_materials_pbrSpecularGlossiness` diffuse color. Known appearance-only extensions can be accepted with an import notice. Geometry compression such as required Draco/Meshopt, point/line primitives, malformed buffers and unknown required extensions still fail explicitly.
+
+The renderer imports geometry and flat base/diffuse RGB. It does not reproduce full texture/UV shading, PBR, transparency, weighted rigs, original animation clips, or source cameras. If a file fails because of a required unsupported extension, export uncompressed triangle geometry with local companion files. Static BLEND import is not Blender: apply modifiers and triangulate first; scripts and arbitrary scene/node evaluation are not supported.
+
+On Android, use **3D Studio → Import model** rather than the general media importer. Select the local BIN companion for split glTF or the MTL for OBJ. Check the import notice and the part count before committing. A single mesh becomes one track; separate parts in the source if they must animate independently.
+
+For AI editing, [check the native 3D MCP workflow](ai.md#animate-three-rings-in-3d) and inspect import capabilities and model preflight before committing. The detailed [v1.1.1 model compatibility report](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.3/docs/model-import-compatibility.md) records Linux validation, including all 78,978 triangles and 10 objects in a reported lantern model. Physical Android performance and picker behavior remain device-dependent.
 
 For a MeshPart named Roof, select Roof.obj or Roof.glb too. A ZIP should contain exactly one Roblox place or model. Valid .rblx files also work. Worlds with more than 256 visible parts may combine objects on one track. Check which parts highlight together before deleting. Scripts do not run in the edit.
 

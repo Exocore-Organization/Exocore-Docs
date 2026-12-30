@@ -1,5 +1,3 @@
-**English** · [Tagalog](tl/ai.md)
-
 <img src="assets/logo.png" width="38" align="left" alt="ExoMotion">
 
 [**EXOMOTION**](README.md)　 /　 [Guide](README.md#guide)　 /　 [Screenshots](gallery.md)
@@ -33,6 +31,14 @@ Settings also contains **About**, **Open Source Libraries** and **Get Support**.
 The local address only works on this device. For a trusted remote client, choose **Start temporary tunnel**. The connection passes through Cloudflare. Copy the full private link into the connector.
 
 **Keep the link private.** Anyone with it may be able to read or change your projects and media. Keep it out of screenshots, posts and group chats. Leave permanent deletion disabled. When the tunnel changes, update the connector URL. Turn off automatic startup for occasional use.
+
+## Native MCP capabilities in v1.1.3
+
+The official native executable exposes 116 MCP tools, including editable 3D Studio operations and 29 custom-effect SDK tools. Always discover actual capabilities with `tools/list` and current SDK documentation; do not invent tool names. A supported model can be uploaded in chunks, validated with `model_preflight`, and imported using the native scene workflow. Review model import notices, object and camera keys, and a real preview/contact sheet before exporting. The [3D Studio guide](studio.md#expanded-glb-and-gltf-support-v111-and-later) describes current geometry support and limits.
+
+Custom-effect workflow: read `effect_sdk_get`, `effect_schema_get`, `effect_shader_api_get`, and `effect_capabilities_get`; use `effect_validate`, `effect_compile`, `effect_preview`, and `effect_benchmark`; install a complete validated source with `effect_create`. Apply to an explicit editable layer with `effect_apply` and use `effect_parameter_set` / `effect_keyframe_set`. See [Custom effects and SDK](custom-effects.md) for the exact package and shader contract.
+
+Direct Drive OAuth and unrestricted remote filesystem or destructive operations are not provided. Share `.exoplugins` packages separately with any project that needs custom effects.
 
 ## Animate three rings in 3D
 

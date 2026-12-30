@@ -7,7 +7,6 @@ pub fn bundle(root: &Path) -> io::Result<()> {
     let mut paths = Vec::new();
     for dir in [
         "Exomotion",
-        "Exomotion/tl",
         "Exomotion/assets",
         "Exomotion/images/desktop",
         "Exomotion/images/mobile",
@@ -18,7 +17,18 @@ pub fn bundle(root: &Path) -> io::Result<()> {
             if item.file_type()?.is_file()
                 && matches!(
                     p.extension().and_then(|s| s.to_str()),
-                    Some("html" | "md" | "txt" | "mp4" | "zip" | "glb" | "png" | "webp")
+                    Some(
+                        "html"
+                            | "md"
+                            | "txt"
+                            | "mp4"
+                            | "zip"
+                            | "glb"
+                            | "png"
+                            | "webp"
+                            | "exoplugins"
+                            | "json"
+                    )
                 )
             {
                 paths.push((dir, item.file_name()));
@@ -34,10 +44,15 @@ pub fn bundle(root: &Path) -> io::Result<()> {
             format!("{dir}/{}", name.to_string_lossy()),
             FileOptions::default(),
         )?;
-        io::copy(
-            &mut fs::File::open(root.join(dir).join(name))?,
-            &mut archive,
-        )?;
+        if dir == "Exomotion" && name == "index.html" {
+            use std::io::Write;
+            archive.write_all(site::offline(root)?.as_bytes())?;
+        } else {
+            io::copy(
+                &mut fs::File::open(root.join(dir).join(name))?,
+                &mut archive,
+            )?;
+        }
     }
     archive.finish()?.sync_all()?;
     fs::rename(temp, file)
@@ -66,11 +81,7 @@ pub fn build(app: &App, output: &Path) -> io::Result<()> {
         fs::create_dir_all(dest.parent().unwrap())?;
         fs::copy(&a.path, dest)?;
     }
-    write(
-        "404.html",
-        site::missing(site::Language::English).as_bytes(),
-    )?;
+    write("404.html", site::missing().as_bytes())?;
     write("search.html", app.index.static_search().as_bytes())?;
-    write("tl/search.html", app.tl_index.static_search().as_bytes())?;
     write("public/search.js", include_bytes!("../public/search.js"))
 }
