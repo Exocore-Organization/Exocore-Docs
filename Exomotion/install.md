@@ -47,7 +47,7 @@ In the file properties, look for **Checksums** or **Hash** and select **SHA-256*
 
 ## Update the app
 
-Open **Home → Settings → Check for updates**. Choose **Later** to finish your work. On Android v1.1.2 and v1.1.3, **Update Now** downloads the matching official full APK inside ExoMotion. In those older desktop versions, it opens the official release page. The planned v1.1.4 delta-aware updater adds verified incremental updates for compatible source/target pairs; see [Incremental updates](delta-updates.md) for Android and desktop.
+Open **Home → Settings → Check for updates**. Choose **Later** to finish your work. On Android v1.1.2 and v1.1.3, **Update Now** downloads the matching official full APK inside ExoMotion. In those older desktop versions, it opens the official release page. The published v1.1.4 delta-aware updater adds verified incremental updates for compatible source/target pairs. Upgrade from v1.1.3 or earlier with the full matching v1.1.4 installer first; see [Incremental updates](delta-updates.md) for Android and desktop.
 
 | [Desktop ↗](images/desktop/settings.webp) | [Mobile ↗](images/mobile/settings.webp) |
 | :---: | :---: |
@@ -63,7 +63,7 @@ Open **Home → Settings → Check for updates**. Choose **Later** to finish you
 4. Reopen ExoMotion after Android replaces the app. The APK staging file is cleaned up after completion. Do not uninstall just to update; if a signing or ABI mismatch is reported, stop.
 5. Keep enough internal storage for twice the full APK size plus 32 MiB. Delta-aware builds also need room for the downloaded patch; see the [storage guidance](delta-updates.md#android).
 
-The v1.1.3 release assets and updater metadata were verified, but the full handset update/relaunch and persistent storage permission flow have not been device-tested. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
+The v1.1.4 full packages and release metadata have been verified. Published delta artifacts were reconstructed and checked during release generation; physical handset installation, relaunch and persistent storage permission flows still require device testing. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
 
 ---
 

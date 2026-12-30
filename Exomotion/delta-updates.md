@@ -6,7 +6,25 @@
 
 A delta contains the changed bytes between two exact releases. Instead of downloading the entire new app, a compatible ExoMotion updater can download a smaller patch and reconstruct the **complete official target file** locally. It checks the downloaded patch and reconstructed file before handing the result to your normal installer. This is not a hot-reload system, runtime recompilation or an in-place modification of the running editor.
 
-The delta-aware updater is part of the planned v1.1.4 implementation. Use the [official stable release listing](https://github.com/Exocore-Organization/ExoMotion/releases/latest) to see whether that version is available. The first upgrade from an older, non-delta-aware version still uses a full installer. A later delta-aware app can use a patch only when the release includes a useful match for its exact source version, file SHA-256 and platform.
+The delta-aware updater is included in the [official ExoMotion v1.1.4 release](https://github.com/Exocore-Organization/ExoMotion/releases/tag/v1.1.4). If you have v1.1.3 or earlier, the first upgrade to v1.1.4 still requires a full installer: the older app cannot auto-apply these patches. A later delta-aware app can use a patch only when the release includes a useful match for its exact source version, file SHA-256 and platform.
+
+## Published v1.1.4 patch sizes
+
+The release contains nine official patches from v1.1.3 to v1.1.4. These measurements compare exact uploaded file sizes from the published GitHub release. They show real savings for the matching artifacts, not a promise of the same savings for later updates.
+
+| Platform | Full v1.1.4 file | Delta file | Download reduction |
+| --- | ---: | ---: | ---: |
+| Android · ARM 64-bit | 44.7 MiB | 10.8 MiB | 75.9% |
+| Android · ARM 32-bit | 44.2 MiB | 9.9 MiB | 77.6% |
+| Android · Intel x86_64 | 45.8 MiB | 11.0 MiB | 76.0% |
+| Android · Intel x86 | 46.7 MiB | 11.8 MiB | 74.7% |
+| Windows · x64 | 45.2 MiB | 12.5 MiB | 72.3% |
+| Linux · amd64 DEB | 48.2 MiB | 43.1 MiB | 10.6% |
+| Linux · i386 DEB | 39.0 MiB | 37.0 MiB | 5.1% |
+| Linux · amd64 standalone | 50.2 MiB | 16.3 MiB | 67.4% |
+| Linux · i386 standalone | 51.2 MiB | 18.1 MiB | 64.6% |
+
+**Important:** v1.1.3 itself cannot use the new automatic delta flow. Download the full matching v1.1.4 installer from [Downloads](Home.md). The published v1.1.3 → v1.1.4 patch assets are available for release verification and compatible tooling; they are not APKs, DEBs or executables to open directly. Read the [official release assets](https://github.com/Exocore-Organization/ExoMotion/releases/tag/v1.1.4) for the matching manifests and exact metadata. Future incremental updates require a matching exact source/target patch.
 
 ## Before you update
 

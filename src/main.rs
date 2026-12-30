@@ -497,7 +497,7 @@ mod distribution_checks {
         assert!(!checked.contains("Tagalog") && !checked.contains("tl/index.html"));
         assert!(checked.contains("Custom effects and SDK"));
         assert!(checked.contains("ExoMotion-15-Sample-Effects.exoplugins"));
-        assert!(checked.contains("v1.1.3"));
+        assert!(checked.contains(concat!("v", env!("CARGO_PKG_VERSION"))));
     }
 
     #[test]

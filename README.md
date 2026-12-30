@@ -4,7 +4,7 @@
 
 [Open the English documentation website](https://exocore-docs.vercel.app/)
 
-## ExoMotion v1.1.3
+## ExoMotion v1.1.4
 
 Learn with editable projects, native desktop/mobile-size screenshots and step-by-step guides. [Latest downloads](https://exocore-docs.vercel.app/exomotion/download) automatically check the official GitHub release. [GitHub releases](https://github.com/Exocore-Organization/ExoMotion/releases/latest) is the authoritative source.
 
@@ -24,7 +24,7 @@ Open trusted project ZIP files using **Projects → Import ZIP**. New interface 
 
 ### Offline guide
 
-[Download the English offline guide](https://exocore-docs.vercel.app/Exomotion-guide-v1.1.3.zip), extract it, and open **Exomotion/index.html**. The offline version has the verified v1.1.3 installer reference; the online Downloads page checks for newer stable releases.
+[Download the English offline guide](https://exocore-docs.vercel.app/Exomotion-guide-v1.1.4.zip), extract it, and open **Exomotion/index.html**. The offline version has the verified v1.1.4 installer reference; the online Downloads page checks for newer stable releases.
 
 ## More guides
 

@@ -3,7 +3,7 @@
   "use strict";
   const REPO = "https://github.com/Exocore-Organization/ExoMotion";
   const API = "https://api.github.com/repos/Exocore-Organization/ExoMotion/releases/latest";
-  const PINNED = "v1.1.3";
+  const PINNED = "v1.1.4";
   const TTL = 120000;
   const KEY = "exomotion-stable-release-v1";
   const TAG = /^v(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
@@ -63,7 +63,7 @@
     for (const r of release.rows) {
       const tr=element("tr"), td=element("td"), a=element("a",r.name);
       a.href=r.url; a.rel="noopener"; td.append(a);
-      tr.append(element("td",r.device), td, element("td",(r.size/1048576).toFixed(1)+" MiB"),element("td",r.signature));rows.append(tr);
+      tr.append(element("td",r.device), td, element("td",(r.size/1048576).toFixed(1)+" MiB ("+r.size.toLocaleString("en-US")+" bytes)"),element("td",r.signature));rows.append(tr);
       const p=element("p");p.append(element("strong",r.name),element("br"),element("code",r.digest.slice(7)));checks.append(p);
     }
     if (table) table.replaceChildren(rows);

@@ -1,12 +1,14 @@
 const assert=require("node:assert/strict");
 const {validate,spec,compare,PINNED,REPO}=require("../public/releases.js");
-function fixture(tag="v2.0.0") {
+const [major,minor,patch]=PINNED.slice(1).split(".").map(Number);
+const nextTag="v"+[major,minor,patch+1].join(".");
+function fixture(tag=nextTag) {
   return {draft:false,prerelease:false,tag_name:tag,assets:spec(tag).map((r,i)=>({name:r[1],state:"uploaded",size:1000+i,digest:"sha256:"+"a".repeat(64),browser_download_url:REPO+"/releases/download/"+tag+"/"+r[1]}))};
 }
 const fresh=validate(fixture());
-assert.equal(fresh.tag,"v2.0.0");
+assert.equal(fresh.tag,nextTag);
 assert.equal(fresh.rows.length,9);
-assert.ok(fresh.rows.some(r=>r.name==="exomotion_2.0.0-1_amd64.deb"));
+assert.ok(fresh.rows.some(r=>r.name==="exomotion_"+nextTag.slice(1)+"-1_amd64.deb"));
 assert.equal(validate(fixture(PINNED)).tag,PINNED);
 assert.ok(compare("v1.10.0","v1.9.9")>0);
 assert.equal(validate(fixture("v1.0.0")),null);
@@ -19,15 +21,15 @@ for (const mutate of [
 ]){const d=fixture();mutate(d);assert.equal(validate(d),null);}
 const validWithExtras=fixture();validWithExtras.assets.push({name:"unknown.bin"});
 assert.equal(validate(validWithExtras).rows.length,9);
-const withDeltas=fixture("v1.1.4");
+const withDeltas=fixture(nextTag);
 for(const name of [
-  "ExoMotion-64bit-release-v1.1.3-to-v1.1.4-"+"b".repeat(64)+".exodelta",
-  "Desktop-windows-x64-v1.1.3-to-v1.1.4-"+"b".repeat(64)+".exodelta",
-  "Desktop-deb-amd64-v1.1.3-to-v1.1.4-"+"b".repeat(64)+".exodelta",
-  "APK-DELTAS-v1.1.3-to-v1.1.4-release.json","DESKTOP-DELTAS-v1.1.3-to-v1.1.4.json",
+  "ExoMotion-64bit-release-"+PINNED+"-to-"+nextTag+"-"+"b".repeat(64)+".exodelta",
+  "Desktop-windows-x64-"+PINNED+"-to-"+nextTag+"-"+"b".repeat(64)+".exodelta",
+  "Desktop-deb-amd64-"+PINNED+"-to-"+nextTag+"-"+"b".repeat(64)+".exodelta",
+  "APK-DELTAS-"+PINNED+"-to-"+nextTag+"-release.json","DESKTOP-DELTAS-"+PINNED+"-to-"+nextTag+".json",
   "ExoMotion-64bit-debug.apk"
-]) withDeltas.assets.push({name,state:"uploaded",size:1,digest:"sha256:"+"b".repeat(64),browser_download_url:REPO+"/releases/download/v1.1.4/"+name});
-assert.deepEqual(validate(withDeltas).rows.map(r=>r.name),spec("v1.1.4").map(r=>r[1]));
+]) withDeltas.assets.push({name,state:"uploaded",size:1,digest:"sha256:"+"b".repeat(64),browser_download_url:REPO+"/releases/download/"+nextTag+"/"+name});
+assert.deepEqual(validate(withDeltas).rows.map(r=>r.name),spec(nextTag).map(r=>r[1]));
 withDeltas.assets=withDeltas.assets.filter(a=>a.name!=="ExoMotion.exe");
 assert.equal(validate(withDeltas),null,"Windows delta must never substitute for missing full EXE");
 console.log("Latest stable release validation: version, exact filenames, size, digest, canonical URL, missing/duplicate/unsafe assets passed");
