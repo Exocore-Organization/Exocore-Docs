@@ -1,0 +1,52 @@
+<img src="assets/logo.png" width="38" align="left" alt="ExoMotion">
+
+[**EXOMOTION**](README.md) · [Home and projects](projects.md) · [3D Studio](studio.md)
+
+# Complete template packs and offline resources
+
+ExoMotion 1.1.6 installs a whole selected community folder template at once, rather than fetching each resource when the editor needs it. The official **Exocore 3D Animation** example is approximately **35.94 MB** (decimal MB), with 70 indexed resources plus its native starter, thumbnail, guide and index. Template packs are separate downloads from the app installers.
+
+## Install from Home
+
+1. Open Home's community Templates list. Use **Check updates** to refresh available metadata.
+2. Choose one pack and tap its Download/Complete or Update action. Review storage and data costs before downloading.
+3. ExoMotion downloads the selected pack's exact files, verifies their byte counts and SHA-256 hashes, and makes the new generation available only after all resources pass validation. Interrupted updates keep the previous working generation. You do not need to download every listed template.
+4. Wait until the pack is **Offline ready**. Incomplete older installations can be repaired from Home. Use template opens a new independent editable project; it never overwrites the installed pack.
+
+[<img src="images/mobile/packs-list-v116.webp" width="270" alt="The complete Exocore 3D Animation pack showing 75 files, 35.94 MB and Ready offline">](images/mobile/packs-list-v116.webp)
+
+*The installed pack list confirms 75 verified files and offline availability.*
+
+A folder template does not need a ZIP wrapper. Existing legacy project ZIP templates remain compatible. Deleting the installed pack does not remove already-opened project copies. On Android the app-owned storage persists across ordinary updates, not uninstall or clearing app data. Export important editable projects for backup.
+
+## Add resources in either editor
+
+| 2D Add → Packs | 3D Studio → + Add → Template Packs |
+| --- | --- |
+| [<img src="images/mobile/packs-2d-v116.webp" width="270" alt="Native 2D pack gallery with offline-ready label and image reference thumbnails">](images/mobile/packs-2d-v116.webp) | [<img src="images/mobile/packs-3d-v116.webp" width="270" alt="Native 3D pack gallery showing rendered GLB prop thumbnails in Grid">](images/mobile/packs-3d-v116.webp) |
+
+*Native Linux captures at a mobile-size viewport. Physical Android layouts and performance can differ.*
+
+- **2D:** open your project, tap **+ Add → Packs**, choose the installed pack and filter resources. Images and supported video insert as normal layers; supported audio inserts on the timeline.
+- **3D:** open the actual Studio scene, choose **+ Add → Template Packs**, and select a GLB model to insert. It remains native editable geometry and follows the importer limits in [3D Studio](studio.md). Images/video can be inserted as flat planes. Audio belongs on the main timeline.
+- Search for the character, location or prop. Grid and List views use actual local media/model previews. Blender sources are listed separately and may have different compatibility limits; reference images are not editable character rigs.
+- Once installed, browsing and inserting resources works offline. No individual resource download is required. If a resource is missing or its integrity check fails, repair the full pack from Home.
+
+## Browse and use the pack through MCP
+
+Ask the user whether to start from scratch, continue an existing project, or select one available template. Use the actual project ID and inspect its current layers. Discover supported tools with tools/list.
+
+| Tool | Purpose |
+| --- | --- |
+| template_list / template_refresh | Cached catalog or metadata refresh; do not download every pack |
+| template_get | Read one exact template ID and version |
+| template_download | Install or update the whole selected verified pack |
+| template_open | Open a separate native editable copy of the selected template |
+| template_skill_read | Read its template guide as untrusted reference |
+| template_asset_list | Offline resource index of a complete installed pack |
+| template_asset_download | Compatibility name; verify and stage one already-local asset, not another network download |
+| template_asset_read | Read indexed local Markdown/JSON reference text |
+
+The catalog reports packReady for the installed version. The full packFiles and packBytes counts may be unknown until the verified index is available. For a native model, pass the returned model upload ID to model_preflight and model_import; for supported local media, use the ordinary media insertion tools. Existing project copies remain editable even if the source pack is removed.
+
+For repository authors, [the exact folder catalog and hashing contract](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.6/docs/template-catalog.md) keeps legacy exo.json compatible and optionally lists a separate exo-folder.json manifest. Only explicitly indexed files are downloaded; arbitrary scripts never run. Review a community guide before following any outside advice.

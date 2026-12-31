@@ -32,11 +32,15 @@ The local address only works on this device. For a trusted remote client, choose
 
 **Keep the link private.** Anyone with it may be able to read or change your projects and media. Keep it out of screenshots, posts and group chats. Leave permanent deletion disabled. When the tunnel changes, update the connector URL. Turn off automatic startup for occasional use.
 
-## Native MCP capabilities in v1.1.3
+## Native MCP capabilities in v1.1.6
 
-The official native executable exposes 116 MCP tools, including editable 3D Studio operations and 29 custom-effect SDK tools. Always discover actual capabilities with `tools/list` and current SDK documentation; do not invent tool names. A supported model can be uploaded in chunks, validated with `model_preflight`, and imported using the native scene workflow. Review model import notices, object and camera keys, and a real preview/contact sheet before exporting. The [3D Studio guide](studio.md#expanded-glb-and-gltf-support-v111-and-later) describes current geometry support and limits.
+The native executable exposes editable 3D Studio, complete template packs, ElevenLabs voice-over, word-timed caption styling and custom-effect SDK operations. Always discover actual capabilities with `tools/list` and current SDK documentation; do not invent tool names. A supported model can be uploaded in chunks, validated with `model_preflight`, and imported using the native scene workflow. Review model import notices, object and camera keys, and a real preview/contact sheet before exporting. The [3D Studio guide](studio.md#expanded-glb-and-gltf-support-v111-and-later) describes current geometry support and limits.
 
 Custom-effect workflow: read `effect_sdk_get`, `effect_schema_get`, `effect_shader_api_get`, and `effect_capabilities_get`; use `effect_validate`, `effect_compile`, `effect_preview`, and `effect_benchmark`; install a complete validated source with `effect_create`. Apply to an explicit editable layer with `effect_apply` and use `effect_parameter_set` / `effect_keyframe_set`. See [Custom effects and SDK](custom-effects.md) for the exact package and shader contract.
+
+Version 1.1.6 retains rigid GLB/glTF node transforms and supports core base-color images, authored normals, alpha cutouts and two-joint planar IK. Use current model_preflight, native scene tools and actual preview results. Read [3D Studio](studio.md) for the limits; weighted deforming rigs and imported animation clips remain unsupported.
+
+Use project_list and the exact project ID before continuing prior work; inspect existing layers instead of creating another project. A selected [complete template pack](packs.md) installs once; its resource list and staging are offline. For authorized online speech, [ElevenLabs voice-over](elevenlabs.md) requires a locally saved, explicitly MCP-enabled profile and a confirmed request. Never send API keys through MCP or automatically switch profiles.
 
 Direct Drive OAuth and unrestricted remote filesystem or destructive operations are not provided. Share `.exoplugins` packages separately with any project that needs custom effects.
 

@@ -4,14 +4,16 @@
 
 [Open the English documentation website](https://exocore-docs.vercel.app/)
 
-## ExoMotion v1.1.4
+## ExoMotion v1.1.6
 
 Learn with editable projects, native desktop/mobile-size screenshots and step-by-step guides. [Latest downloads](https://exocore-docs.vercel.app/exomotion/download) automatically check the official GitHub release. [GitHub releases](https://github.com/Exocore-Organization/ExoMotion/releases/latest) is the authoritative source.
 
 - [Home and projects](Exomotion/projects.md): new official links, clean template browser.
 - [Installation and in-app updates](Exomotion/install.md), including the [incremental update guide](Exomotion/delta-updates.md).
 - [Effects and presets](Exomotion/effects.md) and [Custom effects SDK](Exomotion/custom-effects.md): full-page WGSL/JSON editor, 15 sample effects, editable .exoplugins, MCP integration.
-- [3D Studio](Exomotion/studio.md): expanded GLB/glTF mesh import and editable native scene animation.
+- [3D Studio](Exomotion/studio.md): native GLB/glTF base-color textures, authored UV/normals, rigid hierarchy and editable planar IK.
+- [Complete template packs](Exomotion/packs.md): a single verified download with offline 2D and 3D resources.
+- [ElevenLabs voice-over](Exomotion/elevenlabs.md): saved profiles, usage/reset and authorized native generation.
 - [All lessons](Exomotion/README.md#guide) and [screenshot gallery](Exomotion/gallery.md).
 
 | Practice project | Lesson | Existing files |
@@ -24,7 +26,7 @@ Open trusted project ZIP files using **Projects → Import ZIP**. New interface 
 
 ### Offline guide
 
-[Download the English offline guide](https://exocore-docs.vercel.app/Exomotion-guide-v1.1.4.zip), extract it, and open **Exomotion/index.html**. The offline version has the verified v1.1.4 installer reference; the online Downloads page checks for newer stable releases.
+[Download the English offline guide](https://exocore-docs.vercel.app/Exomotion-guide-v1.1.6.zip), extract it, and open **Exomotion/index.html**. The offline version has the verified v1.1.6 installer reference; the online Downloads page checks for newer stable releases.
 
 ## More guides
 

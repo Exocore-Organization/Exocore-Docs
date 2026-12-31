@@ -33,3 +33,29 @@ assert.deepEqual(validate(withDeltas).rows.map(r=>r.name),spec(nextTag).map(r=>r
 withDeltas.assets=withDeltas.assets.filter(a=>a.name!=="ExoMotion.exe");
 assert.equal(validate(withDeltas),null,"Windows delta must never substitute for missing full EXE");
 console.log("Latest stable release validation: version, exact filenames, size, digest, canonical URL, missing/duplicate/unsafe assets passed");
+
+// Public v1.1.6 metadata was cross-checked with the official SHA256SUMS and
+// both official delta manifests. Keep this fixture aligned with offline docs.
+const official=require("./release-v1.1.6.json");
+const f=require("node:fs"), p=require("node:path");
+const docs=name=>f.readFileSync(p.join(__dirname,"../Exomotion",name),"utf8");
+assert.equal(official.tag_name,PINNED);
+const verified=validate(official);
+assert.equal(verified.rows.length,9);
+for (const a of verified.rows) {
+  for (const name of ["Home.md","README.md"]) {
+    const md=docs(name);
+    assert.ok(md.includes(a.url),name+" missing URL "+a.name);
+    assert.ok(md.includes(a.size.toLocaleString("en-US")+" bytes"),name+" missing size "+a.name);
+    assert.ok(md.includes(a.digest.slice(7)),name+" missing digest "+a.name);
+  }
+}
+const patchAssets=official.assets.filter(a=>a.name.endsWith(".exodelta"));
+assert.equal(patchAssets.length,9);
+for (const a of patchAssets) {
+  const md=docs("delta-updates.md");
+  assert.ok(md.includes(a.browser_download_url),"missing patch URL");
+  assert.ok(md.includes(a.size.toLocaleString("en-US")+" bytes"),"missing patch size");
+  assert.ok(md.includes(a.digest.slice(7)),"missing patch digest");
+}
+console.log("Pinned public release: 9 complete installers and 9 deltas match offline URLs, exact sizes and SHA-256.");

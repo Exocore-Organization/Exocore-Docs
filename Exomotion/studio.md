@@ -96,11 +96,23 @@ For standalone GLB, glTF, OBJ, FBX, and supported static BLEND meshes, the old 2
 
 GLB/glTF recognizes triangle strips and fans, mesh quantization, validated sparse accessors, vertex colors averaged per face, `KHR_texture_transform`, and older `KHR_materials_pbrSpecularGlossiness` diffuse color. Known appearance-only extensions can be accepted with an import notice. Geometry compression such as required Draco/Meshopt, point/line primitives, malformed buffers and unknown required extensions still fail explicitly.
 
-The renderer imports geometry and flat base/diffuse RGB. It does not reproduce full texture/UV shading, PBR, transparency, weighted rigs, original animation clips, or source cameras. If a file fails because of a required unsupported extension, export uncompressed triangle geometry with local companion files. Static BLEND import is not Blender: apply modifiers and triangulate first; scripts and arbitrary scene/node evaluation are not supported.
+**New in 1.1.6:** the native renderer imports core embedded GLB/glTF base-color image textures (PNG, JPEG, WebP), authored UV coordinates and vertex normals, supported texture transforms, alpha cutouts, and scalar roughness, metallic and emissive factors as native approximations. It retains rigid mesh-node origins and the nearest mesh parent through empty transform nodes. Check actual material appearance and object pivots in Studio.
+
+These are bounded native materials, not complete Blender/Cycles or arbitrary PBR shader graphs. Imported normal, metallic, roughness, occlusion and emission texture maps, unrestricted alpha blending, image-based lighting, weighted skinning, source cameras and imported animation clips are not supported. Vertex colors remain averaged per face. For unsupported geometry compression or required extensions, export uncompressed triangles and include local companion files. Static BLEND import is not Blender: apply modifiers and triangulate first; scripts and arbitrary scene/node evaluation are not supported.
 
 On Android, use **3D Studio → Import model** rather than the general media importer. Select the local BIN companion for split glTF or the MTL for OBJ. Check the import notice and the part count before committing. A single mesh becomes one track; separate parts in the source if they must animate independently.
 
 For AI editing, [check the native 3D MCP workflow](ai.md#animate-three-rings-in-3d) and inspect import capabilities and model preflight before committing. The detailed [v1.1.1 model compatibility report](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.3/docs/model-import-compatibility.md) records Linux validation, including all 78,978 triangles and 10 objects in a reported lantern model. Physical Android performance and picker behavior remain device-dependent.
+
+## Animate rigid joints with two-joint IK
+
+Separate rigid body parts stay individually editable. After importing a hierarchical GLB, check node origins, parent links and rotation pivots. Fit the complete linked assembly before animating. Do not fit each limb separately.
+
+For a rigid upper arm, forearm and hand (or upper leg, lower leg and foot), select the upper object's assembly panel and choose **Two-joint IK**. Choose the lower and end parts, local rotation axis, bend direction and reachable world XYZ target, then **Solve & key this frame**. Review the resulting editable rotation keys and scrub through the motion. This is a bounded planar two-joint solver, not arbitrary skeleton IK, retargeting, finger animation or weighted deformation.
+
+Version 1.1.6 also supports improved native procedural surfaces, light/shadow controls, practical lighting, bounded reflections and optional GPU cinematic finishing. These are native approximations and device capabilities vary. Review actual rendered frames and adjust preview quality for your device. See [the tagged native editing guide](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.6/docs/editing.md) and [native 3D MCP skill](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.6/mcp/skills/scene3d.md) for exact controls and supported properties.
+
+**Installed template resources:** select + Add → Template Packs to insert native models or supported picture/video planes offline. [Complete template packs](packs.md) explains the Home installation flow and the difference between a reference image and editable geometry.
 
 For a MeshPart named Roof, select Roof.obj or Roof.glb too. A ZIP should contain exactly one Roblox place or model. Valid .rblx files also work. Worlds with more than 256 visible parts may combine objects on one track. Check which parts highlight together before deleting. Scripts do not run in the edit.
 

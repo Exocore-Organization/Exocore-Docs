@@ -490,6 +490,32 @@ mod distribution_checks {
         assert!(app.assets.contains_key("/public/releases.js"));
     }
     #[test]
+    fn current_pack_and_voice_guides_resolve_and_are_searchable() {
+        let app = App::load(Path::new(".")).unwrap();
+        let overview = std::str::from_utf8(&app.pages["/exomotion/"].plain).unwrap();
+        for (route, marker, query) in [
+            ("/exomotion/packs", "35.94 MB", "template+packs"),
+            ("/exomotion/elevenlabs", "Add API key", "elevenlabs+voice"),
+        ] {
+            let page = std::str::from_utf8(&app.pages[route].plain).unwrap();
+            assert!(page.contains(marker), "{route} missing {marker}");
+            assert!(overview.contains(&format!("href=\"{route}\"")));
+            assert!(app.index.search(&format!("q={query}")).contains(route));
+        }
+        let offline = site::offline(Path::new(".")).unwrap();
+        assert!(offline.contains("id=\"packs\""));
+        assert!(offline.contains("id=\"elevenlabs\""));
+        assert!(
+            app.assets
+                .contains_key("/exomotion/images/mobile/packs-3d-v116.webp")
+        );
+        assert!(
+            app.assets
+                .contains_key("/exomotion/images/mobile/elevenlabs-editor-v116.webp")
+        );
+    }
+
+    #[test]
     fn offline_index_is_generated_and_english_only() {
         let expected = site::offline(Path::new(".")).unwrap();
         let checked = fs::read_to_string("Exomotion/index.html").unwrap();

@@ -186,3 +186,6 @@ td:first-child{display:block;color:white;font-weight:600}.lesson-directory td{di
 .release-refresh:hover{background:rgba(49,222,181,.1)}
 #release-status{padding:11px 14px;border-radius:8px;border:1px solid rgba(49,222,181,.32);background:rgba(49,222,181,.065);font-size:14px}
 @media(max-width:760px){.release-feature{grid-template-columns:1fr;padding:14px;gap:14px}}
+
+/* Keep mobile-size documentation captures legible without dominating desktop lesson cards. */
+.portrait-feature > a img{width:auto;max-width:100%;max-height:380px;margin:auto;object-fit:contain}

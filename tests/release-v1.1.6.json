@@ -1,0 +1,134 @@
+{
+  "tag_name": "v1.1.6",
+  "draft": false,
+  "prerelease": false,
+  "target_commitish": "e8d761cb62444b312a2ce229a2563b81c7d9aa81",
+  "assets": [
+    {
+      "name": "Desktop-deb-amd64-v1.1.5-to-v1.1.6-32dbb349b7cd77084114513fdf0ddd5c81f3ffee84fef1155353bd25fd10be29.exodelta",
+      "state": "uploaded",
+      "size": 46742974,
+      "digest": "sha256:e7b633ed73d2228f30dd62f3a5e3148c15755cee7f89e66bf935fd13b682f3b5",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-deb-amd64-v1.1.5-to-v1.1.6-32dbb349b7cd77084114513fdf0ddd5c81f3ffee84fef1155353bd25fd10be29.exodelta"
+    },
+    {
+      "name": "Desktop-deb-i386-v1.1.5-to-v1.1.6-22797be2fe0890a320eded91f864239de3250fbded4065940a89ec3fa0f0fc82.exodelta",
+      "state": "uploaded",
+      "size": 38994840,
+      "digest": "sha256:19a5ada7d0ce247cd2ff546559971cc3a9036d980b0cfa011d70996158e09315",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-deb-i386-v1.1.5-to-v1.1.6-22797be2fe0890a320eded91f864239de3250fbded4065940a89ec3fa0f0fc82.exodelta"
+    },
+    {
+      "name": "Desktop-linux-amd64-v1.1.5-to-v1.1.6-5ca2dbac103b4b7b433be40b6fa91585f0faa347aaaca4fcdf88e98cb9ec6daa.exodelta",
+      "state": "uploaded",
+      "size": 20495514,
+      "digest": "sha256:abc58849bc9f1e0129913bcef8e4dd5c69c6a0ab5648dc636b1fadfc9856fbfe",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-linux-amd64-v1.1.5-to-v1.1.6-5ca2dbac103b4b7b433be40b6fa91585f0faa347aaaca4fcdf88e98cb9ec6daa.exodelta"
+    },
+    {
+      "name": "Desktop-linux-i386-v1.1.5-to-v1.1.6-d2118a84943ce4214ec6b2f9a513b19ac45582dc058a62215b481a27e8e8ca55.exodelta",
+      "state": "uploaded",
+      "size": 22259832,
+      "digest": "sha256:7f6f69d3cbfb3b1e042bbdade1bf7aee0db389cba1c850a372a64ff21cc70363",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-linux-i386-v1.1.5-to-v1.1.6-d2118a84943ce4214ec6b2f9a513b19ac45582dc058a62215b481a27e8e8ca55.exodelta"
+    },
+    {
+      "name": "Desktop-windows-x64-v1.1.5-to-v1.1.6-b79745690e4eade4d5b8b77d7e0724803afe14eb1dc311ae4c20be9e27e7b30a.exodelta",
+      "state": "uploaded",
+      "size": 15612034,
+      "digest": "sha256:5bc3589a4f214dadf5731e6d3718a97fb0d83d2149fe2ec62bec52d7d19e420a",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-windows-x64-v1.1.5-to-v1.1.6-b79745690e4eade4d5b8b77d7e0724803afe14eb1dc311ae4c20be9e27e7b30a.exodelta"
+    },
+    {
+      "name": "ExoMotion-32bit-release-v1.1.5-to-v1.1.6-a7a2e34b79a89da9e84e2e84aff07c4fea99da2c81d4d09d6fbd4bda80786c9c.exodelta",
+      "state": "uploaded",
+      "size": 11708429,
+      "digest": "sha256:4f45325be8ae64585e6a685d5da60b0e67902f00bf93ae6b33cccdb86775455b",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-32bit-release-v1.1.5-to-v1.1.6-a7a2e34b79a89da9e84e2e84aff07c4fea99da2c81d4d09d6fbd4bda80786c9c.exodelta"
+    },
+    {
+      "name": "ExoMotion-32bit-release.apk",
+      "state": "uploaded",
+      "size": 47355821,
+      "digest": "sha256:09770523b18446d813542ef864769f090beb576d42bfbaac1faf5106a8c73f23",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-32bit-release.apk"
+    },
+    {
+      "name": "ExoMotion-64bit-release-v1.1.5-to-v1.1.6-98223fc67dfe8d7bd46369cbd1f3692d2771ddbd96d7a4ce203ad3e5064062d0.exodelta",
+      "state": "uploaded",
+      "size": 12869001,
+      "digest": "sha256:4ce172c1060ee5fe1dc11b22f4f52698c14c701fe256ab12e084fe62c41929fd",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-64bit-release-v1.1.5-to-v1.1.6-98223fc67dfe8d7bd46369cbd1f3692d2771ddbd96d7a4ce203ad3e5064062d0.exodelta"
+    },
+    {
+      "name": "ExoMotion-64bit-release.apk",
+      "state": "uploaded",
+      "size": 48252841,
+      "digest": "sha256:7888c529fca61deddaa63e60ac874109de09f3c19cdc1cfc6776182fd41b0b20",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-64bit-release.apk"
+    },
+    {
+      "name": "exomotion-linux-amd64",
+      "state": "uploaded",
+      "size": 56093366,
+      "digest": "sha256:1d2dff06062b8f069a9082b523027eb4d46506b1db31420dd64765dea647367e",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/exomotion-linux-amd64"
+    },
+    {
+      "name": "exomotion-linux-i386",
+      "state": "uploaded",
+      "size": 57051426,
+      "digest": "sha256:f1afb89f7f26643bd25d511efbef0ea0739d375b4039ffcfaf78b5642d8ec08c",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/exomotion-linux-i386"
+    },
+    {
+      "name": "ExoMotion-x86-release-v1.1.5-to-v1.1.6-185bc6a872e0ae245efdee6d99d559a0e52454b0a2481bcebefcff101e55b530.exodelta",
+      "state": "uploaded",
+      "size": 13867049,
+      "digest": "sha256:ba217d7ceb90aea4cd43a929f36fb513733005844908150b871c3aa5a27471a0",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-x86-release-v1.1.5-to-v1.1.6-185bc6a872e0ae245efdee6d99d559a0e52454b0a2481bcebefcff101e55b530.exodelta"
+    },
+    {
+      "name": "ExoMotion-x86-release.apk",
+      "state": "uploaded",
+      "size": 50321309,
+      "digest": "sha256:87f4e6035e9acd64e4cab84a0791bcc2f14dffda9f893356594a2536142ec584",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-x86-release.apk"
+    },
+    {
+      "name": "ExoMotion-x86_64-release-v1.1.5-to-v1.1.6-d5d4de644469ea28d9c838c220fe6e2b22116fbc23b04cf52680e33464ded312.exodelta",
+      "state": "uploaded",
+      "size": 13120622,
+      "digest": "sha256:eb98ce478b0b21aac5bb991c8b4e3370a016fa053b0a6cfdc4d76ae0c7b00ce7",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-x86_64-release-v1.1.5-to-v1.1.6-d5d4de644469ea28d9c838c220fe6e2b22116fbc23b04cf52680e33464ded312.exodelta"
+    },
+    {
+      "name": "ExoMotion-x86_64-release.apk",
+      "state": "uploaded",
+      "size": 49440675,
+      "digest": "sha256:d9e3a09f2884492b0eb65e9049067aad8498b1ff40807a5ae91087ba3f06ffe9",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-x86_64-release.apk"
+    },
+    {
+      "name": "ExoMotion.exe",
+      "state": "uploaded",
+      "size": 50195998,
+      "digest": "sha256:fda690537513520881411d16a7ea06f9136006f89476992dcef5f15fb9c675cb",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion.exe"
+    },
+    {
+      "name": "exomotion_1.1.6-1_amd64.deb",
+      "state": "uploaded",
+      "size": 51834908,
+      "digest": "sha256:9542a1577bba96451660755abddc8821efa061b0b6f342de82d3b9c3ad4cb9f0",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/exomotion_1.1.6-1_amd64.deb"
+    },
+    {
+      "name": "exomotion_1.1.6-1_i386.deb",
+      "state": "uploaded",
+      "size": 41788712,
+      "digest": "sha256:1f705dc366b7811668ba9e55dd330aeece92465076f8cc8f1457794d526bb3e6",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/exomotion_1.1.6-1_i386.deb"
+    }
+  ]
+}

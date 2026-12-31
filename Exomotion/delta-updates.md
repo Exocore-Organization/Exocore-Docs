@@ -6,25 +6,59 @@
 
 A delta contains the changed bytes between two exact releases. Instead of downloading the entire new app, a compatible ExoMotion updater can download a smaller patch and reconstruct the **complete official target file** locally. It checks the downloaded patch and reconstructed file before handing the result to your normal installer. This is not a hot-reload system, runtime recompilation or an in-place modification of the running editor.
 
-The delta-aware updater is included in the [official ExoMotion v1.1.4 release](https://github.com/Exocore-Organization/ExoMotion/releases/tag/v1.1.4). If you have v1.1.3 or earlier, the first upgrade to v1.1.4 still requires a full installer: the older app cannot auto-apply these patches. A later delta-aware app can use a patch only when the release includes a useful match for its exact source version, file SHA-256 and platform.
+The delta-aware updater was introduced in v1.1.4 and continues in [official ExoMotion v1.1.6](https://github.com/Exocore-Organization/ExoMotion/releases/tag/v1.1.6). A matching v1.1.5 installed APK, portable executable or original DEB can use its exact published delta. If you have another version or a modified/missing base, choose the full v1.1.6 installer after reviewing the offered size.
 
-## Published v1.1.4 patch sizes
+## Published v1.1.6 patch sizes
 
-The release contains nine official patches from v1.1.3 to v1.1.4. These measurements compare exact uploaded file sizes from the published GitHub release. They show real savings for the matching artifacts, not a promise of the same savings for later updates.
+The nine published deltas from v1.1.5 to v1.1.6 are verified against official uploaded asset metadata and the matching release manifests. Figures use MiB (1 MiB = 1,048,576 bytes); percentages use exact file sizes. They do not guarantee savings in later releases.
 
-| Platform | Full v1.1.4 file | Delta file | Download reduction |
+| Platform | Full v1.1.6 file | Delta file | Download reduction |
 | --- | ---: | ---: | ---: |
-| Android · ARM 64-bit | 44.7 MiB | 10.8 MiB | 75.9% |
-| Android · ARM 32-bit | 44.2 MiB | 9.9 MiB | 77.6% |
-| Android · Intel x86_64 | 45.8 MiB | 11.0 MiB | 76.0% |
-| Android · Intel x86 | 46.7 MiB | 11.8 MiB | 74.7% |
-| Windows · x64 | 45.2 MiB | 12.5 MiB | 72.3% |
-| Linux · amd64 DEB | 48.2 MiB | 43.1 MiB | 10.6% |
-| Linux · i386 DEB | 39.0 MiB | 37.0 MiB | 5.1% |
-| Linux · amd64 standalone | 50.2 MiB | 16.3 MiB | 67.4% |
-| Linux · i386 standalone | 51.2 MiB | 18.1 MiB | 64.6% |
+| Android · ARM 64-bit | 46.0 MiB | [12.3 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-64bit-release-v1.1.5-to-v1.1.6-98223fc67dfe8d7bd46369cbd1f3692d2771ddbd96d7a4ce203ad3e5064062d0.exodelta) | 73.3% |
+| Android · ARM 32-bit | 45.2 MiB | [11.2 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-32bit-release-v1.1.5-to-v1.1.6-a7a2e34b79a89da9e84e2e84aff07c4fea99da2c81d4d09d6fbd4bda80786c9c.exodelta) | 75.3% |
+| Android · Intel x86_64 | 47.2 MiB | [12.5 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-x86_64-release-v1.1.5-to-v1.1.6-d5d4de644469ea28d9c838c220fe6e2b22116fbc23b04cf52680e33464ded312.exodelta) | 73.5% |
+| Android · Intel x86 | 48.0 MiB | [13.2 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/ExoMotion-x86-release-v1.1.5-to-v1.1.6-185bc6a872e0ae245efdee6d99d559a0e52454b0a2481bcebefcff101e55b530.exodelta) | 72.4% |
+| Windows · x64 | 47.9 MiB | [14.9 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-windows-x64-v1.1.5-to-v1.1.6-b79745690e4eade4d5b8b77d7e0724803afe14eb1dc311ae4c20be9e27e7b30a.exodelta) | 68.9% |
+| Linux · amd64 DEB | 49.4 MiB | [44.6 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-deb-amd64-v1.1.5-to-v1.1.6-32dbb349b7cd77084114513fdf0ddd5c81f3ffee84fef1155353bd25fd10be29.exodelta) | 9.8% |
+| Linux · i386 DEB | 39.9 MiB | [37.2 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-deb-i386-v1.1.5-to-v1.1.6-22797be2fe0890a320eded91f864239de3250fbded4065940a89ec3fa0f0fc82.exodelta) | 6.7% |
+| Linux · amd64 standalone | 53.5 MiB | [19.5 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-linux-amd64-v1.1.5-to-v1.1.6-5ca2dbac103b4b7b433be40b6fa91585f0faa347aaaca4fcdf88e98cb9ec6daa.exodelta) | 63.5% |
+| Linux · i386 standalone | 54.4 MiB | [21.2 MiB](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/Desktop-linux-i386-v1.1.5-to-v1.1.6-d2118a84943ce4214ec6b2f9a513b19ac45582dc058a62215b481a27e8e8ca55.exodelta) | 61.0% |
 
-**Important:** v1.1.3 itself cannot use the new automatic delta flow. Download the full matching v1.1.4 installer from [Downloads](Home.md). The published v1.1.3 → v1.1.4 patch assets are available for release verification and compatible tooling; they are not APKs, DEBs or executables to open directly. Read the [official release assets](https://github.com/Exocore-Organization/ExoMotion/releases/tag/v1.1.4) for the matching manifests and exact metadata. Future incremental updates require a matching exact source/target patch.
+**Important:** .exodelta files are patches, not APKs, DEBs or runnable executables. Use the verified native updater or matching release tooling. Never install a patch directly. Full packages are listed in [Downloads](Home.md).
+
+<details>
+<summary><strong>Exact delta bytes and SHA-256 checksums</strong></summary>
+
+**Android · ARM 64-bit** · 12,869,001 bytes<br>
+`4ce172c1060ee5fe1dc11b22f4f52698c14c701fe256ab12e084fe62c41929fd`
+
+**Android · ARM 32-bit** · 11,708,429 bytes<br>
+`4f45325be8ae64585e6a685d5da60b0e67902f00bf93ae6b33cccdb86775455b`
+
+**Android · Intel x86_64** · 13,120,622 bytes<br>
+`eb98ce478b0b21aac5bb991c8b4e3370a016fa053b0a6cfdc4d76ae0c7b00ce7`
+
+**Android · Intel x86** · 13,867,049 bytes<br>
+`ba217d7ceb90aea4cd43a929f36fb513733005844908150b871c3aa5a27471a0`
+
+**Windows · x64** · 15,612,034 bytes<br>
+`5bc3589a4f214dadf5731e6d3718a97fb0d83d2149fe2ec62bec52d7d19e420a`
+
+**Linux · amd64 DEB** · 46,742,974 bytes<br>
+`e7b633ed73d2228f30dd62f3a5e3148c15755cee7f89e66bf935fd13b682f3b5`
+
+**Linux · i386 DEB** · 38,994,840 bytes<br>
+`19a5ada7d0ce247cd2ff546559971cc3a9036d980b0cfa011d70996158e09315`
+
+**Linux · amd64 standalone** · 20,495,514 bytes<br>
+`abc58849bc9f1e0129913bcef8e4dd5c69c6a0ab5648dc636b1fadfc9856fbfe`
+
+**Linux · i386 standalone** · 22,259,832 bytes<br>
+`7f6f69d3cbfb3b1e042bbdade1bf7aee0db389cba1c850a372a64ff21cc70363`
+
+</details>
+
+Official metadata: [Android delta manifest](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/APK-DELTAS-v1.1.5-to-v1.1.6-release.json) · [Desktop delta manifest](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/DESKTOP-DELTAS-v1.1.5-to-v1.1.6.json) · [Full SHA256SUMS](https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.6/SHA256SUMS).
 
 ## Before you update
 
@@ -66,11 +100,11 @@ From a delta-aware build, you can also stage with the native command line. Subst
 
     ExoMotion.exe update-desktop windows-x64 C:/old/ExoMotion.exe C:/new/ExoMotion.exe
     exomotion update-desktop linux-amd64 /path/to/old/exomotion /new/folder/exomotion-linux-amd64
-    exomotion update-desktop deb-amd64 /path/to/old.deb /new/folder/exomotion_1.1.5-1_amd64.deb
+    exomotion update-desktop deb-amd64 /path/to/old.deb /new/folder/exomotion_1.1.6-1_amd64.deb
 
 Supported desktop kinds: windows-x64, linux-amd64, linux-i386, deb-amd64 and deb-i386. Choose the installed build's platform. A command with no exact useful base reports the full-download size instead of downloading it. Rerun with the optional --full argument only after reviewing that size.
 
-The version 1.1.5 above is a filename example, not a release announcement.
+The example targets official v1.1.6. For future updates, use the exact current release filename.
 
 ## What does the updater verify?
 
@@ -84,7 +118,7 @@ SHA-256 verifies integrity against the publisher's release metadata. It does not
 
 After collecting the exact old official release assets and the final new verified assets (including the signed APKs), run the wrapper from the ExoMotion repository root:
 
-    bash scripts/generate-release-deltas.sh v1.1.3 v1.1.4 /verified/old /verified/new
+    bash scripts/generate-release-deltas.sh v1.1.5 v1.1.6 /verified/old /verified/new
 
 The wrapper builds the Rust generator, generates both Android and desktop patches, and verifies them in the new directory. It does not upload or publish. Use EXOMOTION_DELTA_GENERATOR or EXOMOTION_ANDROID_BUILD_TOOLS only when specifying already installed local release tools. The two release directories must be different.
 
@@ -96,17 +130,17 @@ Build the existing Rust release-side generator:
 
     cargo build --release -p exomotion-tools --bin exodelta
 
-For Android, run the existing generator against the signed APK directories. This example uses source v1.1.3 and target v1.1.4; replace them with the actual release pair.
+For Android, run the existing generator against the signed APK directories. This example uses source v1.1.5 and target v1.1.6; replace them with the actual release pair.
 
-    python3 scripts/generate-apk-deltas.py --from-tag v1.1.3 --to-tag v1.1.4 --old-dir /verified/old-apks --new-dir /verified/new-apks --output-dir target/dist
-    python3 scripts/check-apk-deltas.py v1.1.4 target/dist
+    python3 scripts/generate-apk-deltas.py --from-tag v1.1.5 --to-tag v1.1.6 --old-dir /verified/old-apks --new-dir /verified/new-apks --output-dir target/dist
+    python3 scripts/check-apk-deltas.py v1.1.6 target/dist
 
 The generator checks ABI, package version, certificate and exact SHA-256; reconstructs the official target independently; and verifies its signing identity again. It uses aapt2 and apksigner from Android SDK build-tools. The optional --variant debug flag is only for source and target debug APKs sharing the same debug signing certificate; debug and release APKs are never interchangeable. The output consists of matching .exodelta files and an APK-DELTAS manifest.
 
 For Windows x64, Linux standalone and DEB packages:
 
-    python3 scripts/desktop-deltas.py generate --old v1.1.3 --new v1.1.4 --old-dir /verified/old --new-dir /verified/new --output target/dist
-    python3 scripts/desktop-deltas.py verify --new v1.1.4 --directory target/dist
+    python3 scripts/desktop-deltas.py generate --old v1.1.5 --new v1.1.6 --old-dir /verified/old --new-dir /verified/new --output target/dist
+    python3 scripts/desktop-deltas.py verify --new v1.1.6 --directory target/dist
 
 The desktop generator reconstructs the official target and verifies its SHA-256, architecture, and DEB metadata where applicable. Use repeated --kind options to generate only available pairs. It produces Desktop-*.exodelta assets and DESKTOP-DELTAS manifests. Confirm that standalone binaries came from the correct tagged source release; platform headers alone do not prove version provenance.
 

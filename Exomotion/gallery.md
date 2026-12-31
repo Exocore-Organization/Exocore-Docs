@@ -6,7 +6,15 @@
 
 Choose a layout to open a full-size screenshot. The v1.1.3 captures below are native desktop and mobile-size Linux layouts; older lesson captures remain for reference. Android system dialogs may differ.
 
-## Current v1.1.3 interface
+## New in v1.1.6
+
+| [2D resource gallery](images/mobile/packs-2d-v116.webp) | [3D resource gallery](images/mobile/packs-3d-v116.webp) | [Voice-over settings](images/mobile/elevenlabs-settings-v116.webp) |
+| --- | --- | --- |
+| [<img src="images/mobile/packs-2d-v116.webp" width="180" alt="2D resource gallery">](images/mobile/packs-2d-v116.webp) | [<img src="images/mobile/packs-3d-v116.webp" width="180" alt="3D resource gallery">](images/mobile/packs-3d-v116.webp) | [<img src="images/mobile/elevenlabs-settings-v116.webp" width="180" alt="ElevenLabs profile settings">](images/mobile/elevenlabs-settings-v116.webp) |
+
+Native 1.1.6 Linux mobile-size captures, not device photographs. Read [Complete template packs](packs.md) and [ElevenLabs voice-over](elevenlabs.md).
+
+## Earlier v1.1.3 interface
 
 | Example | Desktop | Mobile |
 | --- | --- | --- |
