@@ -34,9 +34,9 @@ withDeltas.assets=withDeltas.assets.filter(a=>a.name!=="ExoMotion.exe");
 assert.equal(validate(withDeltas),null,"Windows delta must never substitute for missing full EXE");
 console.log("Latest stable release validation: version, exact filenames, size, digest, canonical URL, missing/duplicate/unsafe assets passed");
 
-// Public v1.1.6 metadata was cross-checked with the official SHA256SUMS and
+// Public v1.1.7 metadata was cross-checked with the official SHA256SUMS and
 // both official delta manifests. Keep this fixture aligned with offline docs.
-const official=require("./release-v1.1.6.json");
+const official=require("./release-v1.1.7.json");
 const f=require("node:fs"), p=require("node:path");
 const docs=name=>f.readFileSync(p.join(__dirname,"../Exomotion",name),"utf8");
 assert.equal(official.tag_name,PINNED);
@@ -51,11 +51,43 @@ for (const a of verified.rows) {
   }
 }
 const patchAssets=official.assets.filter(a=>a.name.endsWith(".exodelta"));
-assert.equal(patchAssets.length,9);
+assert.equal(patchAssets.length,18);
 for (const a of patchAssets) {
   const md=docs("delta-updates.md");
   assert.ok(md.includes(a.browser_download_url),"missing patch URL");
   assert.ok(md.includes(a.size.toLocaleString("en-US")+" bytes"),"missing patch size");
   assert.ok(md.includes(a.digest.slice(7)),"missing patch digest");
 }
-console.log("Pinned public release: 9 complete installers and 9 deltas match offline URLs, exact sizes and SHA-256.");
+console.log("Pinned public release: 9 complete installers and 18 deltas match offline URLs, exact sizes and SHA-256.");
+
+// Exercise the real startup path: a fresh but previous/current session cache
+// must never suppress a network lookup on Downloads on an ordinary page load.
+(async()=>{
+  const vm=require("node:vm");
+  const freshFixture=fixture(nextTag);
+  const badge={textContent:PINNED};
+  const statusNode={textContent:"",after(){}};
+  function elem(tag){return {tagName:tag.toUpperCase(),children:[],textContent:"",
+    append(...nodes){this.children.push(...nodes)},replaceChildren(child){this.children=child.children},
+    addEventListener(){}};}
+  const body=elem("tbody");
+  const marker={nextElementSibling:{querySelector(){return body;}}};
+  let calls=0, fetchOpts=null;
+  const sandbox={
+    document:{visibilityState:"visible",querySelectorAll(){return [badge]},querySelector(q){
+      return q==="#release-status"?statusNode:q==="#release-table-marker"?marker:null;
+    },createElement:elem,createDocumentFragment(){return elem("fragment")},addEventListener(){}},
+    window:{addEventListener(){}},sessionStorage:{getItem(){return JSON.stringify({at:Date.now(),data:official})},setItem(){}},
+    fetch:async(url,opts)=>{calls++;fetchOpts=opts;assert.ok(url.endsWith("/releases/latest"));return {ok:true,json:async()=>freshFixture}},
+    AbortController,Date,setTimeout:()=>1,clearTimeout(){},setInterval:()=>1
+  };
+  vm.runInNewContext(f.readFileSync(p.join(__dirname,"../public/releases.js"),"utf8"),sandbox);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(calls,1,"Opening Downloads should fetch without clicks despite a valid session cache");
+  assert.equal(fetchOpts.cache,"no-store");
+  assert.equal(badge.textContent,nextTag);
+  assert.ok(statusNode.textContent.includes("Latest stable release: "+nextTag));
+  assert.equal(body.children.length,9);
+  assert.ok(body.children.every(tr=>tr.children[1].children[0].href.includes("/"+nextTag+"/")));
+  console.log("Page startup regression: automatically bypasses a fresh stale cache and replaces all 9 links plus version badge.");
+})().catch(err=>{console.error(err);process.exitCode=1});

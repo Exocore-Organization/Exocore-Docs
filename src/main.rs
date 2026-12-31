@@ -511,7 +511,7 @@ mod distribution_checks {
         );
         assert!(
             app.assets
-                .contains_key("/exomotion/images/mobile/elevenlabs-editor-v116.webp")
+                .contains_key("/exomotion/images/mobile/elevenlabs-editor-v117.webp")
         );
     }
 

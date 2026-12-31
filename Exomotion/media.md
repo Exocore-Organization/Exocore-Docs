@@ -35,9 +35,9 @@ If import fails, try a short H.264 MP4 under 20 MiB. If the error mentions decod
 
 ## Generate voice-over and style word-timed captions
 
-In v1.1.6, **Add → Audio → ElevenLabs Voice-over** can create an online voice clip using an explicitly selected saved profile. [Configure ElevenLabs](elevenlabs.md) first, then choose a real supported voice/model and generation language. Audio is saved in Media and inserted at the chosen playhead position. No account is needed for ordinary local audio editing.
+In v1.1.7, **Add → Audio → ElevenLabs Voice-over** opens the full-screen voice workspace and can create an online voice clip using an explicitly selected saved profile. [Configure ElevenLabs](elevenlabs.md) first, then choose a real supported voice/model and generation language. Audio is saved in Media and inserted at the chosen playhead position. No account is needed for ordinary local audio editing.
 
-For word-timed subtitles, add an editable text layer, open Caption styling (CC on mobile), set an outline and active-word color, and edit the timeline cue times. The caption remains a normal text layer, with no opaque backing bar by default. Use draft even timing as a starting point, then adjust to the actual speech. Draft timing is not automatic transcription or speech alignment. Up to 128 ordered nonoverlapping cues are supported per phrase; divide longer dialogue across layers. See the [native text/MCP contract](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.6/mcp/skills/text.md).
+For word-timed subtitles, add an editable text layer, open Caption styling (CC on mobile), set an outline and active-word color, and edit the timeline cue times. The caption remains a normal text layer, with no opaque backing bar by default. Use draft even timing as a starting point, then adjust to the actual speech. Draft timing is not automatic transcription or speech alignment. Up to 128 ordered nonoverlapping cues are supported per phrase; divide longer dialogue across layers. See the [native text/MCP contract](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.7/mcp/skills/text.md).
 
 ## Fade the sound in and out
 

@@ -6,7 +6,15 @@
 
 Choose a layout to open a full-size screenshot. The v1.1.3 captures below are native desktop and mobile-size Linux layouts; older lesson captures remain for reference. Android system dialogs may differ.
 
-## New in v1.1.6
+## Current voice workspace in v1.1.7
+
+| [Account form](images/mobile/elevenlabs-settings-v117.webp) | [Voice-over workspace](images/mobile/elevenlabs-editor-v117.webp) |
+| --- | --- |
+| [<img src="images/mobile/elevenlabs-settings-v117.webp" width="180" alt="Full-screen account profile form">](images/mobile/elevenlabs-settings-v117.webp) | [<img src="images/mobile/elevenlabs-editor-v117.webp" width="180" alt="Full-screen voice workspace">](images/mobile/elevenlabs-editor-v117.webp) |
+
+Native 1.1.7 mobile-size Linux captures. [ElevenLabs voice-over](elevenlabs.md).
+
+## Earlier v1.1.6 interface
 
 | [2D resource gallery](images/mobile/packs-2d-v116.webp) | [3D resource gallery](images/mobile/packs-3d-v116.webp) | [Voice-over settings](images/mobile/elevenlabs-settings-v116.webp) |
 | --- | --- | --- |

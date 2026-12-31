@@ -104,13 +104,23 @@ On Android, use **3D Studio → Import model** rather than the general media imp
 
 For AI editing, [check the native 3D MCP workflow](ai.md#animate-three-rings-in-3d) and inspect import capabilities and model preflight before committing. The detailed [v1.1.1 model compatibility report](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.3/docs/model-import-compatibility.md) records Linux validation, including all 78,978 triangles and 10 objects in a reported lantern model. Physical Android performance and picker behavior remain device-dependent.
 
+## Preserve scale across model imports (1.1.7)
+
+When you import the first GLB/glTF into a new scene, ExoMotion records a reliable authored metric anchor. Later GLB/glTF imports share it, retaining their physical proportions, authored origins and animation offsets. A chair, classroom, student and props no longer need to be independently normalized to the same size. Import order should not change their relative physical size. If units are incompatible, fix them in the source model. Use whole-scene Fit only after checking assembly; it updates the shared anchor rather than scaling each object independently. Older projects without a trustworthy anchor keep manual scaling.
+
+Dense flat, nonanimated static GLBs may consolidate repeated authored mesh names to fit the bounded native track budget while preserving original triangles, UVs, authored normals and material regions. The resulting groups are editable; they are not separate tracks for every original repeated mesh. Unnamed or rigged hierarchies are not silently consolidated. The official native audit checked 36 published GLB assets; the previously over-limit house and classroom retained 27,980 and 39,001 source triangles in 73 and 65 named tracks respectively. This does not remove device memory and format limits, or add weighted skinning or imported animation clips.
+
+## Save scene and camera edits
+
+Back and Done now commit valid Studio edits to the actual existing timeline layer. Back from Fly Camera applies the current camera pose. If validation fails, the draft is retained for correction. Use the separate explicit discard control only when you want to abandon changes. Scrub the original project timeline and reopen the scene to check the saved edit.
+
 ## Animate rigid joints with two-joint IK
 
 Separate rigid body parts stay individually editable. After importing a hierarchical GLB, check node origins, parent links and rotation pivots. Fit the complete linked assembly before animating. Do not fit each limb separately.
 
 For a rigid upper arm, forearm and hand (or upper leg, lower leg and foot), select the upper object's assembly panel and choose **Two-joint IK**. Choose the lower and end parts, local rotation axis, bend direction and reachable world XYZ target, then **Solve & key this frame**. Review the resulting editable rotation keys and scrub through the motion. This is a bounded planar two-joint solver, not arbitrary skeleton IK, retargeting, finger animation or weighted deformation.
 
-Version 1.1.6 also supports improved native procedural surfaces, light/shadow controls, practical lighting, bounded reflections and optional GPU cinematic finishing. These are native approximations and device capabilities vary. Review actual rendered frames and adjust preview quality for your device. See [the tagged native editing guide](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.6/docs/editing.md) and [native 3D MCP skill](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.6/mcp/skills/scene3d.md) for exact controls and supported properties.
+Version 1.1.6 also supports improved native procedural surfaces, light/shadow controls, practical lighting, bounded reflections and optional GPU cinematic finishing. These are native approximations and device capabilities vary. Review actual rendered frames and adjust preview quality for your device. See [the tagged native editing guide](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.7/docs/editing.md) and [native 3D MCP skill](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.7/mcp/skills/scene3d.md) for exact controls and supported properties.
 
 **Installed template resources:** select + Add → Template Packs to insert native models or supported picture/video planes offline. [Complete template packs](packs.md) explains the Home installation flow and the difference between a reference image and editable geometry.
 

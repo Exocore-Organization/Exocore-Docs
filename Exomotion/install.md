@@ -47,7 +47,7 @@ In the file properties, look for **Checksums** or **Hash** and select **SHA-256*
 
 ## Update the app
 
-Open **Home → Settings → Check for updates**. Choose **Later** to finish your work. On Android v1.1.2 and v1.1.3, **Update Now** downloads the matching official full APK inside ExoMotion. In those older desktop versions, it opens the official release page. The delta-aware updater introduced in v1.1.4 supports compatible source/target pairs. The v1.1.6 release publishes exact v1.1.5 → v1.1.6 patches. If your base differs, review and approve the full matching v1.1.6 installer; see [Incremental updates](delta-updates.md) for Android and desktop.
+Open **Home → Settings → Check for updates**. Choose **Later** to finish your work. On Android v1.1.2 and v1.1.3, **Update Now** downloads the matching official full APK inside ExoMotion. In those older desktop versions, it opens the official release page. The delta-aware updater introduced in v1.1.4 supports compatible source/target pairs. The v1.1.7 release publishes exact v1.1.5 → v1.1.7 and v1.1.6 → v1.1.7 patches. A matching v1.1.5 base can skip v1.1.6. If your base differs, review and approve the full matching v1.1.7 installer; see [Incremental updates](delta-updates.md) for Android and desktop.
 
 | [Desktop ↗](images/desktop/settings.webp) | [Mobile ↗](images/mobile/settings.webp) |
 | :---: | :---: |
@@ -63,7 +63,7 @@ Open **Home → Settings → Check for updates**. Choose **Later** to finish you
 4. Reopen ExoMotion after Android replaces the app. The APK staging file is cleaned up after completion. Do not uninstall just to update; if a signing or ABI mismatch is reported, stop.
 5. Keep enough internal storage for twice the full APK size plus 32 MiB. Delta-aware builds also need room for the downloaded patch; see the [storage guidance](delta-updates.md#android).
 
-The v1.1.6 full packages and release metadata have been verified. All 11 native release package jobs passed against the tagged source. Published delta artifacts were reconstructed and checked during release generation; physical handset installation, relaunch and persistent storage permission flows still require device testing. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
+The v1.1.7 full packages and release metadata have been verified. All 11 native release package jobs passed against the tagged source. Published delta artifacts were reconstructed and checked during release generation; physical handset installation, relaunch and persistent storage permission flows still require device testing. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
 
 ---
 

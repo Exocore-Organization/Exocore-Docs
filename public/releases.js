@@ -3,9 +3,9 @@
   "use strict";
   const REPO = "https://github.com/Exocore-Organization/ExoMotion";
   const API = "https://api.github.com/repos/Exocore-Organization/ExoMotion/releases/latest";
-  const PINNED = "v1.1.6";
+  const PINNED = "v1.1.7";
   const TTL = 120000;
-  const KEY = "exomotion-stable-release-v1";
+  const KEY = "exomotion-stable-release-v2";
   const TAG = /^v(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
   const SHA = /^sha256:[0-9a-f]{64}$/;
   const spec = tag => [
@@ -50,13 +50,16 @@
   const marker=document.querySelector("#release-table-marker");
   const digestMarker=document.querySelector("#release-checksum-marker");
   if (!versionNodes.length && !status) return;
-  let busy=false, lastAttempt=0;
+  let busy=false, lastAttempt=0, retryTimer=null, displayedTag=PINNED;
   function element(name,text) {
     const e=document.createElement(name);
     if (text!==undefined) e.textContent=text;
     return e;
   }
   function render(release, cached) {
+    // An older API response must never revert already validated newer links.
+    if (compare(release.tag,displayedTag)<0) return;
+    displayedTag=release.tag;
     const table=marker?.nextElementSibling?.querySelector("tbody") || (marker?.nextElementSibling?.tagName==="TABLE" ? marker.nextElementSibling.querySelector("tbody") : null);
     if (marker && !table) throw new Error("Download table unavailable");
     const rows=document.createDocumentFragment(), checks=document.createDocumentFragment();
@@ -83,30 +86,44 @@
     } catch (_) {}
     return null;
   }
-  async function refresh(force=false) {
+  async function refresh(force=false, retry=0) {
     if (busy) return;
     if (!force) {
       const cached=cache();if(cached){render(cached,true);return;}
       if (lastAttempt && Date.now()-lastAttempt<TTL) return;
     }
+    if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null;}
     busy=true;lastAttempt=Date.now();
+    if(status) status.textContent="Checking GitHub automatically… Verified "+displayedTag+" download information stays available while checking.";
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),10000);
     try {
-      const response=await fetch(API,{headers:{Accept:"application/vnd.github+json"},credentials:"omit",cache:"no-cache",signal:controller.signal});
+      // Bypass both the browser's HTTP cache and our session cache on the
+      // actual Downloads entry page so no manual refresh is required.
+      const response=await fetch(API,{headers:{Accept:"application/vnd.github+json"},credentials:"omit",cache:"no-store",signal:controller.signal});
       if(!response.ok) throw new Error("GitHub unavailable");
       const data=await response.json(), release=validate(data);
-      if(!release) throw new Error("Latest release is missing verified official assets");
+      if(!release || compare(release.tag,displayedTag)<0) throw new Error("Latest release is missing verified official assets or older than displayed");
       render(release,false);
       try {sessionStorage.setItem(KEY,JSON.stringify({at:Date.now(),data}));}catch(_){}
     }catch(_){
-      if(status) status.textContent="Could not check GitHub just now. The last displayed verified download information remains available; use the official latest-release link to check directly.";
+      if(status) {
+        status.textContent="Could not check GitHub just now. Verified "+displayedTag+" download information remains available; the page will retry automatically.";
+        // Bounded retries for a temporary network error or republished assets.
+        if(retry<2 && document.visibilityState!=="hidden") retryTimer=setTimeout(()=>refresh(true,retry+1),retry===0?1500:5000);
+        else status.textContent="Could not check GitHub just now. Verified "+displayedTag+" downloads remain available; reconnect or use the official latest-release link.";
+      }
     }finally{clearTimeout(timer);busy=false;}
   }
   if(status){
     const b=element("button","Refresh release info");b.type="button";b.className="release-refresh";
     status.after(b);b.addEventListener("click",()=>refresh(true));
   }
-  refresh();
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh();});
-  setInterval(()=>{if(document.visibilityState==="visible")refresh();},300000);
+  // Cached metadata can render immediately while the page-load request runs.
+  // The Downloads page always verifies against current GitHub metadata.
+  const cachedOnLoad=cache();
+  if(cachedOnLoad) render(cachedOnLoad,true);
+  refresh(Boolean(status));
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible" && Date.now()-lastAttempt>=TTL)refresh(Boolean(status));});
+  window.addEventListener("online",()=>refresh(true));
+  setInterval(()=>{if(document.visibilityState==="visible")refresh(Boolean(status));},120000);
 })();

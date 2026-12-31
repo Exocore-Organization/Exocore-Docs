@@ -179,7 +179,7 @@ fn sidebar(current: usize) -> String {
         write!(items, r#"<a{active} href="/exomotion/{path}">{label}</a>"#).unwrap();
     }
     format!(
-        r#"<aside><a class="product-id" href="/exomotion/"><img width="36" height="36" src="/exomotion/assets/logo.png" alt="">ExoMotion <small>1.1.6</small></a>
+        r#"<aside><a class="product-id" href="/exomotion/"><img width="36" height="36" src="/exomotion/assets/logo.png" alt="">ExoMotion <small data-release-version>v1.1.7</small></a>
     <details><summary>{lessons}</summary><nav>{items}</nav></details>
     <nav class="side">{items}</nav><a class="repo" href="https://github.com/Exocore-Organization/ExoMotion">{repo} ↗</a></aside>"#
     )
@@ -424,7 +424,7 @@ pub fn offline(root: &Path) -> io::Result<String> {
         let id = if slug.is_empty() { "README" } else { slug };
         write!(nav, r##"<a href="#{id}">{i:02} · {}</a>"##, escape(title)).unwrap();
         if i == 0 {
-            articles.push_str(r##"<article id="README"><div class="eyebrow">OFFLINE EDITION · v1.1.6</div><h1>ExoMotion Editing Guide</h1><p>Learn with step-by-step English lessons and the existing practice projects. Open trusted project ZIPs in ExoMotion. The current app includes native GLB/glTF material and joint editing, complete offline template packs, ElevenLabs voice-over, custom Effect Studio, and verified incremental updates.</p><p><a class="offline-download" href="#download">Verified v1.1.6 downloads</a> · <a href="https://exocore-docs.vercel.app/exomotion/download">Live latest-release checker (online)</a></p><h2 id="README-guide">Lessons</h2>"##);
+            articles.push_str(r##"<article id="README"><div class="eyebrow">OFFLINE EDITION · v1.1.7</div><h1>ExoMotion Editing Guide</h1><p>Learn with step-by-step English lessons and the existing practice projects. Open trusted project ZIPs in ExoMotion. The current app includes native GLB/glTF material and joint editing, complete offline template packs, ElevenLabs voice-over, custom Effect Studio, and verified incremental updates.</p><p><a class="offline-download" href="#download">Verified v1.1.7 downloads</a> · <a href="https://exocore-docs.vercel.app/exomotion/download">Live latest-release checker (online)</a></p><h2 id="README-guide">Lessons</h2>"##);
             for (slug, label) in ENGLISH.iter().skip(1) {
                 write!(
                     articles,
@@ -446,7 +446,7 @@ pub fn offline(root: &Path) -> io::Result<String> {
         write!(articles, r##"<article id="{id}">{body}</article>"##).unwrap();
     }
     Ok(format!(
-        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ExoMotion · English Offline Guide</title><link rel="icon" href="assets/logo.png"><style>{}</style></head><body><header><div><img src="assets/logo.png" alt=""><strong>ExoMotion · v1.1.6</strong><a href="#download">Download</a><details class="jump"><summary>Lessons</summary><nav>{nav}</nav></details></div></header><div class="wrap"><aside>{nav}</aside><main>{articles}</main></div></body></html>"##,
+        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ExoMotion · English Offline Guide</title><link rel="icon" href="assets/logo.png"><style>{}</style></head><body><header><div><img src="assets/logo.png" alt=""><strong>ExoMotion · v1.1.7</strong><a href="#download">Download</a><details class="jump"><summary>Lessons</summary><nav>{nav}</nav></details></div></header><div class="wrap"><aside>{nav}</aside><main>{articles}</main></div></body></html>"##,
         include_str!("../templates/offline.css")
     ))
 }

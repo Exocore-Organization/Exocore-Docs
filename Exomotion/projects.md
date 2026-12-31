@@ -26,7 +26,7 @@ Choose **Auto from photo or video** to match existing footage. Clear **Add as th
 
 The Home page includes the Exocore website, YouTube, Facebook, TikTok and Discord. These links open the official external destinations. Use the website for guides and the [live download page](Home.md) for releases.
 
-Version 1.1.6 supports complete downloaded community folder packs in Home. Choose one template, then Download/Complete; wait for Offline ready. Find every installed resource through Add → Packs in the 2D editor or + Add → Template Packs in 3D Studio. [Complete template packs](packs.md) explains installation, recovery, and offline use. Existing library projects remain independent. Trusted Project ZIP import is still supported through Projects → Import ZIP.
+Version 1.1.7 supports complete downloaded community folder packs in Home. Choose one template, then Download/Complete; wait for real transfer, verification and atomic installation to finish and show Offline ready. Home checks for newer versions and matching-version hash changes; offers Update, Repair or explicit Redownload. Find every installed resource through Add → Packs in the 2D editor or + Add → Template Packs in 3D Studio. [Complete template packs](packs.md) explains installation, recovery, and offline use. Existing library projects remain independent. Trusted Project ZIP import is still supported through Projects → Import ZIP.
 
 ## Create a reusable element
 
