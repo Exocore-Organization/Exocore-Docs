@@ -329,18 +329,18 @@ pub fn pages(root: &Path) -> io::Result<(Pages, Index)> {
         (
             "exoflow",
             "ExoFlow",
-            "terminal",
+            "exoflow-icon.webp",
             "An AI coding assistant for the terminal.",
         ),
         (
             "exollmai",
             "ExoLlmAI",
-            "exollmai",
+            "exollmai.svg",
             "A local gateway for managing AI models and providers.",
         ),
     ] {
         let body = format!(
-            r#"<section class="notice"><a href="/">← {guides}</a><img src="/public/{icon}.svg" width="72" height="72" alt=""><h1>{title}</h1><p>{desc}</p><h2>{soon}</h2><p>We're preparing the guides for {title}.</p><a href="https://github.com/Exocore-Organization">{repo} ↗</a></section>"#
+            r#"<section class="notice"><a href="/">← {guides}</a><img src="/public/{icon}" width="72" height="72" alt=""><h1>{title}</h1><p>{desc}</p><h2>{soon}</h2><p>We're preparing the guides for {title}.</p><a href="https://github.com/Exocore-Organization">{repo} ↗</a></section>"#
         );
         index.add(title, &format!("/{id}"), soon, desc);
         pages.push((format!("/{id}"), layout(title, &body, false, "")));
