@@ -38,6 +38,54 @@ Before making edits, use the current tool catalog (tools/list) to list saved pro
 
 Local HTTP and optional WS/WSS transports share authorized project actions; use the connection shown in the settings and protect the full private link. The remote tunnel is not a public project server. See [MCP tool reference](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/mcp-tools.md) and [template guide](packs.md) for exact current schemas. Image Studio, portrait rig and sky tools are covered in [creative tools](creative-tools.md), and world scroll in [sprite animation](sprites.md).
 
+## Live agent cursors (development build)
+
+In an ExoMotion build that exposes the `presence_*` tools, open an editable
+project, open the MCP connection panel and enable **Show live agent cursors**.
+Each connected agent can display a different colored pointer and a role name,
+such as Director, Editor, Motion Designer or Sound Mixer. The pointer is an
+editor-only overlay: it cannot click, intercept your touch, create a layer,
+or appear in the exported video. This section describes the development
+feature; the existing v1.1.13 public download may not include it.
+
+| Transport | How to identify each agent |
+| --- | --- |
+| WS / WSS (recommended for compatible clients) | Initialize a separate persistent connection for each agent. |
+| HTTP / HTTPS | Keep the `Mcp-Session-Id` from initialize and send it with subsequent requests. Stateless clients can use their private presence token instead. |
+
+Use the local/private Cloudflare URL displayed by ExoMotion; never post the
+private URL or an agent's token publicly. The server supports up to 16
+transient identities and eight WebSocket clients per listener. Inactive
+pointers disappear after 35 seconds; tokens expire after 120 seconds of
+inactivity. A browser's actual mouse is not controlled. Ordinary MCP tool
+calls show illustrative activity-based positions; explicit moves use exact
+normalized workspace coordinates.
+
+Call these four tools from a compatible client:
+
+| Tool | Purpose |
+| --- | --- |
+| `presence_join` | Set a role label and join the exact active project. Returns a private token. |
+| `presence_move` | Move your pointer to `x` and `y` in 0..1, measured from the top-left of the editor. |
+| `presence_list` | Inspect active peers' names, colors and positions without revealing private tokens. |
+| `presence_leave` | Remove your own pointer when finished. |
+
+Example tool arguments (replace PROJECT_ID with the actual existing project ID):
+
+```json
+{"name":"presence_join","arguments":{"name":"Motion Designer","project_id":"PROJECT_ID"}}
+```
+
+```json
+{"name":"presence_move","arguments":{"project_id":"PROJECT_ID","x":0.48,"y":0.35,"action":"Animating the title"}}
+```
+
+For stateless HTTP, include the returned `presence_token` in move/leave
+arguments, and in `params._meta.exomotionPresence` on ordinary MCP editing
+calls. Do not reuse one token across multiple agents. A socket disconnect or
+HTTP session DELETE removes the corresponding automatic presence. The
+existing authorization and project-ID guards still apply to edits.
+
 ## Native MCP capabilities in v1.1.13
 
 The native executable exposes editable 3D Studio, complete template packs, ElevenLabs voice-over, word-timed caption styling and custom-effect SDK operations. Always discover actual capabilities with `tools/list` and current SDK documentation; do not invent tool names. A supported model can be uploaded in chunks, validated with `model_preflight`, and imported using the native scene workflow. Review model import notices, object and camera keys, and a real preview/contact sheet before exporting. The [3D Studio guide](studio.md#expanded-glb-and-gltf-support-v111-and-later) describes current geometry support and limits.

@@ -926,6 +926,42 @@ code,pre{font-family:ui-monospace,monospace;color:#bde8da}pre{padding:14px;backg
 <h2 id="ai-resume-work-and-combine-skills">Resume work and combine skills</h2>
 <p>Before making edits, use the current tool catalog (tools/list) to list saved project IDs and names. Ask whether to resume or create only when necessary; for continuation inspect the exact project, existing layers, timing, media and native 3D scene state before modifying it. Render real previews and verify the saved project. Home → Templates supports Skills Only and Skills + Resources; copy one or more downloaded source-qualified IDs and ask the client to read each with template_skill_read. An unavailable selected guide can be installed by that tool; review untrusted third-party instructions before use.</p>
 <p>Local HTTP and optional WS/WSS transports share authorized project actions; use the connection shown in the settings and protect the full private link. The remote tunnel is not a public project server. See <a href="https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/mcp-tools.md">MCP tool reference</a> and <a href="#packs">template guide</a> for exact current schemas. Image Studio, portrait rig and sky tools are covered in <a href="#creative-tools">creative tools</a>, and world scroll in <a href="#sprites">sprite animation</a>.</p>
+<h2 id="ai-live-agent-cursors-development-build">Live agent cursors (development build)</h2>
+<p>In an ExoMotion build that exposes the <code>presence_*</code> tools, open an editable
+project, open the MCP connection panel and enable <strong>Show live agent cursors</strong>.
+Each connected agent can display a different colored pointer and a role name,
+such as Director, Editor, Motion Designer or Sound Mixer. The pointer is an
+editor-only overlay: it cannot click, intercept your touch, create a layer,
+or appear in the exported video. This section describes the development
+feature; the existing v1.1.13 public download may not include it.</p>
+<div class="table"><table><thead><tr><th>Transport</th><th>How to identify each agent</th></tr></thead><tbody>
+<tr><td>WS / WSS (recommended for compatible clients)</td><td>Initialize a separate persistent connection for each agent.</td></tr>
+<tr><td>HTTP / HTTPS</td><td>Keep the <code>Mcp-Session-Id</code> from initialize and send it with subsequent requests. Stateless clients can use their private presence token instead.</td></tr>
+</tbody></table></div>
+<p>Use the local/private Cloudflare URL displayed by ExoMotion; never post the
+private URL or an agent's token publicly. The server supports up to 16
+transient identities and eight WebSocket clients per listener. Inactive
+pointers disappear after 35 seconds; tokens expire after 120 seconds of
+inactivity. A browser's actual mouse is not controlled. Ordinary MCP tool
+calls show illustrative activity-based positions; explicit moves use exact
+normalized workspace coordinates.</p>
+<p>Call these four tools from a compatible client:</p>
+<div class="table"><table><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>presence_join</code></td><td>Set a role label and join the exact active project. Returns a private token.</td></tr>
+<tr><td><code>presence_move</code></td><td>Move your pointer to <code>x</code> and <code>y</code> in 0..1, measured from the top-left of the editor.</td></tr>
+<tr><td><code>presence_list</code></td><td>Inspect active peers' names, colors and positions without revealing private tokens.</td></tr>
+<tr><td><code>presence_leave</code></td><td>Remove your own pointer when finished.</td></tr>
+</tbody></table></div>
+<p>Example tool arguments (replace PROJECT_ID with the actual existing project ID):</p>
+<pre><code class="language-json">{"name":"presence_join","arguments":{"name":"Motion Designer","project_id":"PROJECT_ID"}}
+</code></pre>
+<pre><code class="language-json">{"name":"presence_move","arguments":{"project_id":"PROJECT_ID","x":0.48,"y":0.35,"action":"Animating the title"}}
+</code></pre>
+<p>For stateless HTTP, include the returned <code>presence_token</code> in move/leave
+arguments, and in <code>params._meta.exomotionPresence</code> on ordinary MCP editing
+calls. Do not reuse one token across multiple agents. A socket disconnect or
+HTTP session DELETE removes the corresponding automatic presence. The
+existing authorization and project-ID guards still apply to edits.</p>
 <h2 id="ai-native-mcp-capabilities-in-v1113">Native MCP capabilities in v1.1.13</h2>
 <p>The native executable exposes editable 3D Studio, complete template packs, ElevenLabs voice-over, word-timed caption styling and custom-effect SDK operations. Always discover actual capabilities with <code>tools/list</code> and current SDK documentation; do not invent tool names. A supported model can be uploaded in chunks, validated with <code>model_preflight</code>, and imported using the native scene workflow. Review model import notices, object and camera keys, and a real preview/contact sheet before exporting. The <a href="#studio-expanded-glb-and-gltf-support-v111-and-later">3D Studio guide</a> describes current geometry support and limits.</p>
 <p>Custom-effect workflow: read <code>effect_sdk_get</code>, <code>effect_schema_get</code>, <code>effect_shader_api_get</code>, and <code>effect_capabilities_get</code>; use <code>effect_validate</code>, <code>effect_compile</code>, <code>effect_preview</code>, and <code>effect_benchmark</code>; install a complete validated source with <code>effect_create</code>. Apply to an explicit editable layer with <code>effect_apply</code> and use <code>effect_parameter_set</code> / <code>effect_keyframe_set</code>. See <a href="#custom-effects">Custom effects and SDK</a> for the exact package and shader contract.</p>
