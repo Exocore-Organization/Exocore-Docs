@@ -934,9 +934,16 @@ such as Director, Editor, Motion Designer or Sound Mixer. The pointer is an
 editor-only overlay: it cannot click, intercept your touch, create a layer,
 or appear in the exported video. This section describes the development
 feature; the existing v1.1.13 public download may not include it.</p>
+<p><a href="images/mobile/live-mcp-cursors.webp"><img src="images/mobile/live-mcp-cursors.webp" width="250" alt="ExoMotion Timeline workspace with live colored agent cursors, native artwork and editable timeline layers."></a></p>
+<p><a href="assets/Live-MCP-Mobile.mp4">Watch the actual native mobile recording (13 seconds)</a>.
+The development QA used 12 independent test client sessions (six WebSocket
+and six HTTP), 35 actual edits, 12 visible named cursors and 12 saved layers.
+This was a native mobile-sized editor capture on Linux, not a physical-phone
+or external TLS test. Each edit changes the real project; the colored overlay
+does not appear in the project or video export.</p>
 <div class="table"><table><thead><tr><th>Transport</th><th>How to identify each agent</th></tr></thead><tbody>
-<tr><td>WS / WSS (recommended for compatible clients)</td><td>Initialize a separate persistent connection for each agent.</td></tr>
-<tr><td>HTTP / HTTPS</td><td>Keep the <code>Mcp-Session-Id</code> from initialize and send it with subsequent requests. Stateless clients can use their private presence token instead.</td></tr>
+<tr><td>WS / WSS (ExoMotion persistent JSON-RPC extension)</td><td>Initialize a separate persistent connection for each agent.</td></tr>
+<tr><td>HTTP / HTTPS (standard MCP)</td><td>Keep the <code>Mcp-Session-Id</code> from initialize and send it with subsequent requests. Stateless clients can use their private presence token instead.</td></tr>
 </tbody></table></div>
 <p>Use the local/private Cloudflare URL displayed by ExoMotion; never post the
 private URL or an agent's token publicly. The server supports up to 16

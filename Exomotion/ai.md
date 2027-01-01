@@ -48,10 +48,20 @@ editor-only overlay: it cannot click, intercept your touch, create a layer,
 or appear in the exported video. This section describes the development
 feature; the existing v1.1.13 public download may not include it.
 
+[<img src="images/mobile/live-mcp-cursors.webp" width="250" alt="ExoMotion Timeline workspace with live colored agent cursors, native artwork and editable timeline layers.">](images/mobile/live-mcp-cursors.webp)
+
+[Watch the actual native mobile recording (13 seconds)](assets/Live-MCP-Mobile.mp4).
+The development QA used 12 independent test client sessions (six WebSocket
+and six HTTP), 35 actual edits, 12 visible named cursors and 12 saved layers.
+This was a native mobile-sized editor capture on Linux, not a physical-phone
+or external TLS test. Each edit changes the real project; the colored overlay
+does not appear in the project or video export.
+
+
 | Transport | How to identify each agent |
 | --- | --- |
-| WS / WSS (recommended for compatible clients) | Initialize a separate persistent connection for each agent. |
-| HTTP / HTTPS | Keep the `Mcp-Session-Id` from initialize and send it with subsequent requests. Stateless clients can use their private presence token instead. |
+| WS / WSS (ExoMotion persistent JSON-RPC extension) | Initialize a separate persistent connection for each agent. |
+| HTTP / HTTPS (standard MCP) | Keep the `Mcp-Session-Id` from initialize and send it with subsequent requests. Stateless clients can use their private presence token instead. |
 
 Use the local/private Cloudflare URL displayed by ExoMotion; never post the
 private URL or an agent's token publicly. The server supports up to 16
