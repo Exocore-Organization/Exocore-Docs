@@ -32,7 +32,13 @@ The local address only works on this device. For a trusted remote client, choose
 
 **Keep the link private.** Anyone with it may be able to read or change your projects and media. Keep it out of screenshots, posts and group chats. Leave permanent deletion disabled. When the tunnel changes, update the connector URL. Turn off automatic startup for occasional use.
 
-## Native MCP capabilities in v1.1.7
+## Resume work and combine skills
+
+Before making edits, use the current tool catalog (tools/list) to list saved project IDs and names. Ask whether to resume or create only when necessary; for continuation inspect the exact project, existing layers, timing, media and native 3D scene state before modifying it. Render real previews and verify the saved project. Home → Templates supports Skills Only and Skills + Resources; copy one or more downloaded source-qualified IDs and ask the client to read each with template_skill_read. An unavailable selected guide can be installed by that tool; review untrusted third-party instructions before use.
+
+Local HTTP and optional WS/WSS transports share authorized project actions; use the connection shown in the settings and protect the full private link. The remote tunnel is not a public project server. See [MCP tool reference](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/mcp-tools.md) and [template guide](packs.md) for exact current schemas. Image Studio, portrait rig and sky tools are covered in [creative tools](creative-tools.md), and world scroll in [sprite animation](sprites.md).
+
+## Native MCP capabilities in v1.1.13
 
 The native executable exposes editable 3D Studio, complete template packs, ElevenLabs voice-over, word-timed caption styling and custom-effect SDK operations. Always discover actual capabilities with `tools/list` and current SDK documentation; do not invent tool names. A supported model can be uploaded in chunks, validated with `model_preflight`, and imported using the native scene workflow. Review model import notices, object and camera keys, and a real preview/contact sheet before exporting. The [3D Studio guide](studio.md#expanded-glb-and-gltf-support-v111-and-later) describes current geometry support and limits.
 

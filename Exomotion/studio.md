@@ -26,6 +26,8 @@ Choose **3D Scene** for an empty space, **3D Character** for a figure you can po
 
 *Each new object joins the current scene.*
 
+The current 3D Studio shares the original Exocore and Classic workspaces. Import a supported character as one editable group while retaining accessible individual parts/joints when offered by the model importer. Grouping does not convert a static model into a weighted skeletal rig. Enable Sky to choose a world-anchored procedural environment and adjust ambient tint; see [creative tools](creative-tools.md). For a valid edited existing Studio layer, leaving through the normal Back/Done path commits to that layer; invalid edits remain open for correction. The camera control applies the current validated pose when leaving Fly Camera. See [model compatibility](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/model-import-compatibility.md).
+
 ## Find and change a part
 
 Drag empty space to orbit. Choose **Focus** on a selected part. On mobile, pinch to zoom and pan with two fingers. Tap the percentage to reset framing. Use **Grid** for alignment or **X-ray** to see overlaps. Orbiting is independent of the [camera used for rendering](flight.md).

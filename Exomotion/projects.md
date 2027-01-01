@@ -4,6 +4,8 @@
 
 # Home and projects
 
+For the current default Exocore workspace, see [Workspace and themes](workspace.md). The original Classic layout remains available from Settings → Themes; both use the same native project format. Earlier screenshots below illustrate existing operations, not necessarily current control placement.
+
 ## Start a project
 
 Choose **Open Sample Project** to explore a finished edit. To start from scratch, tap **+** on a phone or **Create New** on desktop. Pick **9:16** for a phone screen, **16:9** for a landscape video or the pencil for custom dimensions.
@@ -26,7 +28,7 @@ Choose **Auto from photo or video** to match existing footage. Clear **Add as th
 
 The Home page includes the Exocore website, YouTube, Facebook, TikTok and Discord. These links open the official external destinations. Use the website for guides and the [live download page](Home.md) for releases.
 
-Version 1.1.7 supports complete downloaded community folder packs in Home. Choose one template, then Download/Complete; wait for real transfer, verification and atomic installation to finish and show Offline ready. Home checks for newer versions and matching-version hash changes; offers Update, Repair or explicit Redownload. Find every installed resource through Add → Packs in the 2D editor or + Add → Template Packs in 3D Studio. [Complete template packs](packs.md) explains installation, recovery, and offline use. Existing library projects remain independent. Trusted Project ZIP import is still supported through Projects → Import ZIP.
+The current version supports complete downloaded community folder packs in Home. Choose one template, then Download/Complete; wait for real transfer, verification and atomic installation to finish and show Offline ready. Home checks for newer versions and matching-version hash changes; offers Update, Repair or explicit Redownload. Find every installed resource through Add → Packs in the 2D editor or + Add → Template Packs in 3D Studio. [Complete template packs](packs.md) explains installation, recovery, and offline use. Existing library projects remain independent. Trusted Project ZIP import is still supported through Projects → Import ZIP.
 
 ## Create a reusable element
 

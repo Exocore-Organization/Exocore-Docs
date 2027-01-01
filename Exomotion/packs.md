@@ -4,7 +4,7 @@
 
 # Complete template packs and offline resources
 
-ExoMotion 1.1.7 installs a whole selected community folder template at once, rather than fetching each resource when the editor needs it. The official **Exocore 3D Animation** example is approximately **35.94 MB** (decimal MB), with 70 indexed resources plus its native starter, thumbnail, guide and index. Template packs are separate downloads from the app installers.
+ExoMotion 1.1.13 installs a whole selected community folder template at once, rather than fetching each resource when the editor needs it. The official **Exocore 3D Animation** example is approximately **35.94 MB** (decimal MB), with 70 indexed resources plus its native starter, thumbnail, guide and index. Template packs are separate downloads from the app installers.
 
 ## Install from Home
 
@@ -35,12 +35,22 @@ The card progress counts actual network bytes, not reused files. The old generat
 | --- | --- |
 | [<img src="images/mobile/packs-2d-v116.webp" width="270" alt="Native 2D pack gallery with offline-ready label and image reference thumbnails">](images/mobile/packs-2d-v116.webp) | [<img src="images/mobile/packs-3d-v116.webp" width="270" alt="Native 3D pack gallery showing rendered GLB prop thumbnails in Grid">](images/mobile/packs-3d-v116.webp) |
 
-*Native 1.1.6 Linux resource-gallery captures at a mobile-size viewport; this offline shelf is also available in 1.1.7. Physical Android layouts and performance can differ.*
+*Native 1.1.6 Linux resource-gallery captures at a mobile-size viewport; this offline shelf remains available in the current version. Physical Android layouts and performance can differ.*
 
 - **2D:** open your project, tap **+ Add → Packs**, choose the installed pack and filter resources. Images and supported video insert as normal layers; supported audio inserts on the timeline.
 - **3D:** open the actual Studio scene, choose **+ Add → Template Packs**, and select a GLB model to insert. It remains native editable geometry and follows the importer limits in [3D Studio](studio.md). Images/video can be inserted as flat planes. Audio belongs on the main timeline.
 - Search for the character, location or prop. Grid and List views use actual local media/model previews. Blender sources are listed separately and may have different compatibility limits; reference images are not editable character rigs.
 - Once installed, browsing and inserting resources works offline. No individual resource download is required. If a resource is missing or its integrity check fails, repair the full pack from Home.
+
+## Import a full local collection
+
+Choose **Templates → Import ZIP / Collection**. Supply a compatible archive containing a root exo-folder.json and each indexed pack folder, not a wrapper ZIP containing separate ZIP files. Up to 16 packs can be installed in one operation; the installer validates every staged pack first, verifies indexed file sizes and hashes, and preserves separately named packs. Exact existing versions may be replaced by verified newer content; downgrades, missing files and corrupt images are rejected. Allow room for extraction. The compressed collection limit is 64 MiB; storage needs can be considerably larger.
+
+Once a pack shows Offline ready, open **Template resources → pack name**. For 2D packs, browse animated GIFs, character PNGs, props, locations and supported audio. Use the [sprite animation guide](sprites.md) to create a custom GIF from selected PNG poses or to animate scrolling scenery. Third-party media is not bundled in ExoMotion; use assets you own or are allowed to use.
+
+## Skills Only and Skills + Resources
+
+The Home template catalog separates guide-only downloads from resource packs. Search by name and filter using Animation, Skills, 2D or 3D tags. Guide-only entries do not create editable projects. Choose Download, read the verified guide, then Copy ID. Long-press a ready card on mobile and select other ready cards (desktop also supports Select); **Copy IDs** copies exact source-qualified IDs on separate lines, and **Copy AI prompt** copies a ready-to-paste request to read each guide using template_skill_read. This does not open a project or send an MCP command. Review guides before use; do not execute untrusted code.
 
 ## Browse and use the pack through MCP
 
@@ -60,4 +70,4 @@ Ask the user whether to start from scratch, continue an existing project, or sel
 
 The catalog reports packReady for the installed version. template_download_status tracks the active or last process-local transaction; only a successful download and ready installed record confirms installation. The full packFiles and packBytes counts may be unknown until the verified index is available. For a native model, pass the returned model upload ID to model_preflight and model_import; for supported local media, use the ordinary media insertion tools. Existing project copies remain editable even if the source pack is removed.
 
-For repository authors, [the exact folder catalog and hashing contract](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.7/docs/template-catalog.md) keeps legacy exo.json compatible and optionally lists a separate exo-folder.json manifest. Only explicitly indexed files are downloaded; arbitrary scripts never run. Review a community guide before following any outside advice.
+For repository authors, [the exact folder catalog and hashing contract](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/template-catalog.md) keeps legacy exo.json compatible and optionally lists a separate exo-folder.json manifest. Only explicitly indexed files are downloaded; arbitrary scripts never run. Review a community guide before following any outside advice.

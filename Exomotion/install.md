@@ -6,6 +6,8 @@
 
 [Choose your download →](README.md#download)
 
+**Current Android identity:** org.exocore.exomotion, version code 27. The permanent replacement signer starts with v1.1.13; older com.exomotion and mismatched certificates require a fresh installation. [Signing transition details](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/android-signing-transition-2027.md).
+
 Before updating or uninstalling, export a **Project ZIP** of any work you want to keep. Uninstalling can erase the app’s local projects.
 
 ## Android
@@ -38,7 +40,7 @@ Use **amd64** on 64-bit Intel or AMD systems and **i386** on 32-bit x86 systems.
 
 1. Open the DEB in your system’s software installer. Check for the **exomotion** package and the version corresponding to the official release you downloaded.
 2. Review the dependencies. Your system may need internet access to install FFmpeg, graphics and audio libraries.
-3. If the installer reports unmet dependencies, check your distribution version. The package requires libc6 2.39 or later and libasound2t64. Avoid forcing replacements for system libraries.
+3. If the installer reports unmet dependencies, check your distribution version. The v1.1.13 package requires libc6 2.39 or later and libasound2t64. Ubuntu 22.04 or Debian 12 may not satisfy these dependencies. No standalone Linux binary is attached to this release. Avoid forcing replacements for system libraries.
 4. Open **ExoMotion** from the app menu.
 
 ## Verify your file
@@ -47,7 +49,7 @@ In the file properties, look for **Checksums** or **Hash** and select **SHA-256*
 
 ## Update the app
 
-Open **Home → Settings → Check for updates**. Choose **Later** to finish your work. On Android v1.1.2 and v1.1.3, **Update Now** downloads the matching official full APK inside ExoMotion. In those older desktop versions, it opens the official release page. The delta-aware updater introduced in v1.1.4 supports compatible source/target pairs. The v1.1.7 release publishes exact v1.1.5 → v1.1.7 and v1.1.6 → v1.1.7 patches. A matching v1.1.5 base can skip v1.1.6. If your base differs, review and approve the full matching v1.1.7 installer; see [Incremental updates](delta-updates.md) for Android and desktop.
+Open **Home → Settings → Check for updates**. Choose Later to finish your work. v1.1.13 is the new signing baseline with seven full installers and no published deltas. If updating from an older signing identity or package ID, export your projects first. Android does not allow a differently signed APK to replace an installed app; do not uninstall just to check an APK. For subsequent releases the updater can select a verified compatible patch when one is published; otherwise it requires a full matching installer. See [Incremental updates](delta-updates.md).
 
 | [Desktop ↗](images/desktop/settings.webp) | [Mobile ↗](images/mobile/settings.webp) |
 | :---: | :---: |
@@ -63,7 +65,7 @@ Open **Home → Settings → Check for updates**. Choose **Later** to finish you
 4. Reopen ExoMotion after Android replaces the app. The APK staging file is cleaned up after completion. Do not uninstall just to update; if a signing or ABI mismatch is reported, stop.
 5. Keep enough internal storage for twice the full APK size plus 32 MiB. Delta-aware builds also need room for the downloaded patch; see the [storage guidance](delta-updates.md#android).
 
-The v1.1.7 full packages and release metadata have been verified. All 11 native release package jobs passed against the tagged source. Published delta artifacts were reconstructed and checked during release generation; physical handset installation, relaunch and persistent storage permission flows still require device testing. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
+The v1.1.13 seven full packages and release metadata were verified. All seven release build jobs passed, and all four signed APKs share the authorized certificate; physical handset installation, relaunch and persistent storage permission flows still require device testing. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
 
 ---
 

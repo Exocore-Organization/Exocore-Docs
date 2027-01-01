@@ -7,7 +7,7 @@ function fixture(tag=nextTag) {
 }
 const fresh=validate(fixture());
 assert.equal(fresh.tag,nextTag);
-assert.equal(fresh.rows.length,9);
+assert.equal(fresh.rows.length,7);
 assert.ok(fresh.rows.some(r=>r.name==="exomotion_"+nextTag.slice(1)+"-1_amd64.deb"));
 assert.equal(validate(fixture(PINNED)).tag,PINNED);
 assert.ok(compare("v1.10.0","v1.9.9")>0);
@@ -20,7 +20,7 @@ for (const mutate of [
   d=>d.assets[0].name="ExoMotion-64bit-debug.apk"
 ]){const d=fixture();mutate(d);assert.equal(validate(d),null);}
 const validWithExtras=fixture();validWithExtras.assets.push({name:"unknown.bin"});
-assert.equal(validate(validWithExtras).rows.length,9);
+assert.equal(validate(validWithExtras).rows.length,7);
 const withDeltas=fixture(nextTag);
 for(const name of [
   "ExoMotion-64bit-release-"+PINNED+"-to-"+nextTag+"-"+"b".repeat(64)+".exodelta",
@@ -34,14 +34,13 @@ withDeltas.assets=withDeltas.assets.filter(a=>a.name!=="ExoMotion.exe");
 assert.equal(validate(withDeltas),null,"Windows delta must never substitute for missing full EXE");
 console.log("Latest stable release validation: version, exact filenames, size, digest, canonical URL, missing/duplicate/unsafe assets passed");
 
-// Public v1.1.7 metadata was cross-checked with the official SHA256SUMS and
-// both official delta manifests. Keep this fixture aligned with offline docs.
-const official=require("./release-v1.1.7.json");
+// Actual published v1.1.13 metadata. Seven installers, no current deltas.
+const official=require("./release-v1.1.13.json");
 const f=require("node:fs"), p=require("node:path");
 const docs=name=>f.readFileSync(p.join(__dirname,"../Exomotion",name),"utf8");
 assert.equal(official.tag_name,PINNED);
 const verified=validate(official);
-assert.equal(verified.rows.length,9);
+assert.equal(verified.rows.length,7);
 for (const a of verified.rows) {
   for (const name of ["Home.md","README.md"]) {
     const md=docs(name);
@@ -50,7 +49,9 @@ for (const a of verified.rows) {
     assert.ok(md.includes(a.digest.slice(7)),name+" missing digest "+a.name);
   }
 }
-const patchAssets=official.assets.filter(a=>a.name.endsWith(".exodelta"));
+assert.equal(official.assets.filter(a=>a.name.endsWith(".exodelta")).length,0);
+const historical=require("./release-v1.1.7.json");
+const patchAssets=historical.assets.filter(a=>a.name.endsWith(".exodelta"));
 assert.equal(patchAssets.length,18);
 for (const a of patchAssets) {
   const md=docs("delta-updates.md");
@@ -58,7 +59,15 @@ for (const a of patchAssets) {
   assert.ok(md.includes(a.size.toLocaleString("en-US")+" bytes"),"missing patch size");
   assert.ok(md.includes(a.digest.slice(7)),"missing patch digest");
 }
-console.log("Pinned public release: 9 complete installers and 18 deltas match offline URLs, exact sizes and SHA-256.");
+console.log("Pinned release: 7 installers match offline URLs, exact sizes and SHA-256; 18 historical deltas remain documented.");
+
+// Standalone packages are optional; a newer seven-installer release must not be rejected.
+const newer=fixture(nextTag), standalone="exomotion-linux-amd64";
+newer.assets.push({name:standalone,state:"uploaded",size:1234,digest:"sha256:"+"c".repeat(64),browser_download_url:REPO+"/releases/download/"+nextTag+"/"+standalone});
+assert.equal(validate(newer).rows.length,8);
+newer.assets.at(-1).digest="sha256:invalid";
+assert.equal(validate(newer),null);
+
 
 // Exercise the real startup path: a fresh but previous/current session cache
 // must never suppress a network lookup on Downloads on an ordinary page load.
@@ -87,7 +96,7 @@ console.log("Pinned public release: 9 complete installers and 18 deltas match of
   assert.equal(fetchOpts.cache,"no-store");
   assert.equal(badge.textContent,nextTag);
   assert.ok(statusNode.textContent.includes("Latest stable release: "+nextTag));
-  assert.equal(body.children.length,9);
+  assert.equal(body.children.length,7);
   assert.ok(body.children.every(tr=>tr.children[1].children[0].href.includes("/"+nextTag+"/")));
-  console.log("Page startup regression: automatically bypasses a fresh stale cache and replaces all 9 links plus version badge.");
+  console.log("Page startup regression: automatically bypasses a fresh stale cache and replaces all 7 links plus version badge.");
 })().catch(err=>{console.error(err);process.exitCode=1});

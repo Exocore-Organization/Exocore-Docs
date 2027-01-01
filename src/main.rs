@@ -496,6 +496,18 @@ mod distribution_checks {
         for (route, marker, query) in [
             ("/exomotion/packs", "35.94 MB", "template+packs"),
             ("/exomotion/elevenlabs", "Add API key", "elevenlabs+voice"),
+            ("/exomotion/workspace", "Classic", "workspace+themes"),
+            (
+                "/exomotion/sprites",
+                "Make your own GIF",
+                "sprite+animation",
+            ),
+            (
+                "/exomotion/creative-tools",
+                "Scene Lighting",
+                "image+character",
+            ),
+            ("/exomotion/whats-new", "v1.1.13", "current+features"),
         ] {
             let page = std::str::from_utf8(&app.pages[route].plain).unwrap();
             assert!(page.contains(marker), "{route} missing {marker}");

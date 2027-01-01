@@ -3,9 +3,9 @@
   "use strict";
   const REPO = "https://github.com/Exocore-Organization/ExoMotion";
   const API = "https://api.github.com/repos/Exocore-Organization/ExoMotion/releases/latest";
-  const PINNED = "v1.1.7";
+  const PINNED = "v1.1.13";
   const TTL = 120000;
-  const KEY = "exomotion-stable-release-v2";
+  const KEY = "exomotion-stable-release-v3";
   const TAG = /^v(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
   const SHA = /^sha256:[0-9a-f]{64}$/;
   const spec = tag => [
@@ -15,7 +15,9 @@
     ["Android · Intel x86", "ExoMotion-x86-release.apk", "Verify APK signer"],
     ["Windows · x64", "ExoMotion.exe", "Verify publisher"],
     ["Linux · amd64 DEB", "exomotion_" + tag.slice(1) + "-1_amd64.deb", "Verify publisher"],
-    ["Linux · i386 DEB", "exomotion_" + tag.slice(1) + "-1_i386.deb", "Verify publisher"],
+    ["Linux · i386 DEB", "exomotion_" + tag.slice(1) + "-1_i386.deb", "Verify publisher"]
+  ];
+  const optional = [
     ["Linux · amd64 standalone", "exomotion-linux-amd64", "Verify publisher"],
     ["Linux · i386 standalone", "exomotion-linux-i386", "Verify publisher"]
   ];
@@ -32,7 +34,8 @@
     const tag=data.tag_name, rows=[];
     // Deliberately select exact complete installer names, never .exodelta
     // files, manifests, debug builds or arbitrary names with a shared prefix.
-    for (const [device,name,signature] of spec(tag)) {
+    const entries = [...spec(tag), ...optional.filter(([,name]) => data.assets.some(a=>a && a.name===name))];
+    for (const [device,name,signature] of entries) {
       const matches=data.assets.filter(a => a && a.name===name);
       if (matches.length!==1) return null;
       const a=matches[0], url=REPO+"/releases/download/"+tag+"/"+name;

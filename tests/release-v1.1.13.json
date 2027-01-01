@@ -1,0 +1,70 @@
+{
+  "tag_name": "v1.1.13",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "APK-SHA256SUMS",
+      "size": 375,
+      "state": "uploaded",
+      "digest": "sha256:6d2154932c0b433189da241c5e346dfb699def1d0b5e430473b00a643af8816d",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/APK-SHA256SUMS"
+    },
+    {
+      "name": "ExoMotion-32bit-release.apk",
+      "size": 22398609,
+      "state": "uploaded",
+      "digest": "sha256:22175d8fd4998e460a72a305136f86674ee82b9ce2c2b058daa54f080c4c47e6",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/ExoMotion-32bit-release.apk"
+    },
+    {
+      "name": "ExoMotion-64bit-release.apk",
+      "size": 23328397,
+      "state": "uploaded",
+      "digest": "sha256:07cc27c28216f248d8b4bf137b01386e19284312416e2816bbb6bf93fe6fab54",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/ExoMotion-64bit-release.apk"
+    },
+    {
+      "name": "ExoMotion-x86-release.apk",
+      "size": 25458305,
+      "state": "uploaded",
+      "digest": "sha256:5c7f30dd94af26a894ef5c9df66c99841fb66bb578177645f6ed964e1562d729",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/ExoMotion-x86-release.apk"
+    },
+    {
+      "name": "ExoMotion-x86_64-release.apk",
+      "size": 24544903,
+      "state": "uploaded",
+      "digest": "sha256:fa6106d81bf9291c285c2ac4b7c322023a153adf14e107a2ae4b7f1bfc0d10a8",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/ExoMotion-x86_64-release.apk"
+    },
+    {
+      "name": "ExoMotion.exe",
+      "size": 25818624,
+      "state": "uploaded",
+      "digest": "sha256:2aa755dd9553047a0a5a288d0709908486958bf4586976d4d8063b2e926bdfc1",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/ExoMotion.exe"
+    },
+    {
+      "name": "exomotion_1.1.13-1_amd64.deb",
+      "size": 28849148,
+      "state": "uploaded",
+      "digest": "sha256:634f8ab6a85d9be336d9b2c5363bae2cef3670a712cf5d594e0637c639988a29",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/exomotion_1.1.13-1_amd64.deb"
+    },
+    {
+      "name": "exomotion_1.1.13-1_i386.deb",
+      "size": 18838408,
+      "state": "uploaded",
+      "digest": "sha256:a32f4f5200dc3ebff14be0b6bc2754d5d2eda5e4e1c37412c624da3cb15f709b",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/exomotion_1.1.13-1_i386.deb"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 644,
+      "state": "uploaded",
+      "digest": "sha256:a9f8f7e4dc045a4010605bbab6b22742fbb88edc51d585127a9c10b9f08f9ad7",
+      "browser_download_url": "https://github.com/Exocore-Organization/ExoMotion/releases/download/v1.1.13/SHA256SUMS"
+    }
+  ]
+}
