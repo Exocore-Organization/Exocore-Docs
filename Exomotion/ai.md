@@ -36,24 +36,23 @@ The local address only works on this device. For a trusted remote client, choose
 
 Before making edits, use the current tool catalog (tools/list) to list saved project IDs and names. Ask whether to resume or create only when necessary; for continuation inspect the exact project, existing layers, timing, media and native 3D scene state before modifying it. Render real previews and verify the saved project. Home → Templates supports Skills Only and Skills + Resources; copy one or more downloaded source-qualified IDs and ask the client to read each with template_skill_read. An unavailable selected guide can be installed by that tool; review untrusted third-party instructions before use.
 
-Local HTTP and optional WS/WSS transports share authorized project actions; use the connection shown in the settings and protect the full private link. The remote tunnel is not a public project server. See [MCP tool reference](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/mcp-tools.md) and [template guide](packs.md) for exact current schemas. Image Studio, portrait rig and sky tools are covered in [creative tools](creative-tools.md), and world scroll in [sprite animation](sprites.md).
+Local HTTP and optional WS/WSS transports share authorized project actions; use the connection shown in the settings and protect the full private link. The remote tunnel is not a public project server. See [MCP tool reference](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.14/docs/mcp-tools.md) and [template guide](packs.md) for exact current schemas. Image Studio, portrait rig and sky tools are covered in [creative tools](creative-tools.md), and world scroll in [sprite animation](sprites.md).
 
-## Live agent cursors (development build)
+## Live agent cursors
 
 In an ExoMotion build that exposes the `presence_*` tools, open an editable
 project, open the MCP connection panel and enable **Show live agent cursors**.
 Each connected agent can display a different colored pointer and a role name,
 such as Director, Editor, Motion Designer or Sound Mixer. The pointer is an
 editor-only overlay: it cannot click, intercept your touch, create a layer,
-or appear in the exported video. This section describes the development
-feature; the existing v1.1.13 public download may not include it.
+or appear in the exported video. Available in the official v1.1.14 release.
 
 [<img src="images/mobile/live-mcp-cursors.webp" width="250" alt="ExoMotion Timeline workspace with live colored agent cursors, native artwork and editable timeline layers.">](images/mobile/live-mcp-cursors.webp)
 
 [Watch the actual native mobile recording (13 seconds)](assets/Live-MCP-Mobile.mp4).
 The earlier development QA shown above used 12 independent test client sessions (six WebSocket
 and six HTTP), 35 actual edits, 12 visible named cursors and 12 saved layers.
-The current development build limits display to five colored pointers, with smooth eased curved movement. A subsequent native Classic mobile test verified five actual client sessions (three WebSocket, two HTTP), 19 editable layers, real split, cut, shortening and lengthening operations, and playback.
+The official v1.1.14 build limits display to five colored pointers with smooth curved movement. Native Classic mobile QA captured 480 actual UI samples at 59.71 FPS from five independent mixed-transport sessions and 14 real edits. This is a measured capture cadence, not a physical 120 Hz handset claim. Earlier private project tests verified split, cut, shortening and lengthening operations and playback.
 This was a native mobile-sized editor capture on Linux, not a physical-phone
 or external TLS test. Each edit changes the real project; the colored overlay
 does not appear in the project or video export.
@@ -70,6 +69,10 @@ transient identities and eight WebSocket clients per listener. Inactive
 pointers disappear after 35 seconds; tokens expire after 120 seconds of
 inactivity. A browser's actual mouse is not controlled. Ordinary MCP tool
 calls anchor real layer edits to the visible timeline geometry, including split/cut frame positions and the changed trim edge. Off-screen clips use a fallback activity region. Explicit moves use exact normalized workspace coordinates. The current UI shows at most five pointers; this is a display cap, not a connection cap.
+
+Expand **Cursor motion curve** in the local MCP connection panel. Natural, Smooth S and Gentle are available; drag the two handles to customize timing. New moves follow the selected curve and rapid retargets preserve momentum. This setting is local-only.
+
+[<img src="images/mobile/cursor-curve-v1114.webp" width="270" alt="Actual native Smooth S curve editor with draggable handles">](images/mobile/cursor-curve-v1114.webp) · [Watch the actual 60 FPS native recording](assets/Live-MCP-60FPS-v1114.mp4).
 
 Call these four tools from a compatible client:
 
@@ -96,7 +99,7 @@ calls. Do not reuse one token across multiple agents. A socket disconnect or
 HTTP session DELETE removes the corresponding automatic presence. The
 existing authorization and project-ID guards still apply to edits.
 
-## Native MCP capabilities in v1.1.13
+## Native MCP capabilities in v1.1.14
 
 The native executable exposes editable 3D Studio, complete template packs, ElevenLabs voice-over, word-timed caption styling and custom-effect SDK operations. Always discover actual capabilities with `tools/list` and current SDK documentation; do not invent tool names. A supported model can be uploaded in chunks, validated with `model_preflight`, and imported using the native scene workflow. Review model import notices, object and camera keys, and a real preview/contact sheet before exporting. The [3D Studio guide](studio.md#expanded-glb-and-gltf-support-v111-and-later) describes current geometry support and limits.
 

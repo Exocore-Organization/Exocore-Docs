@@ -8,9 +8,9 @@ A delta contains the changed bytes between two exact releases. Instead of downlo
 
 The delta-aware updater was introduced in v1.1.4. Historical examples below refer to [official ExoMotion v1.1.7](https://github.com/Exocore-Organization/ExoMotion/releases/tag/v1.1.7). The published release includes two exact base sets: v1.1.5 → v1.1.7 (direct update) and v1.1.6 → v1.1.7. You do not need to install v1.1.6 first when a matching v1.1.5 patch applies. Any other or modified/missing base requires your explicit approval of the full matching installer.
 
-## Current release: v1.1.13
+## Current release: v1.1.14
 
-ExoMotion v1.1.13 is a full-install release and the new signed Android baseline. No .exodelta assets or delta manifests are published for this tag. Use the [full verified installer](Home.md). Do not patch across Android package or signing identity changes. Future compatible patches require a published matching manifest, exact source bytes and target hash; when there is no match, use the complete installer. The historical patch tables below describe v1.1.7 only, not an update path to v1.1.13.
+ExoMotion v1.1.14 is a full-install release with the same signing identity as v1.1.13. No .exodelta assets or delta manifests are published for this tag. Use the [full verified installer](Home.md). Do not patch across Android package or signing identity changes. Future compatible patches require a published matching manifest, exact source bytes and target hash; when there is no match, use the complete installer. The historical patch tables below describe v1.1.7 only, not an update path to v1.1.14.
 
 ## Historical v1.1.7 patch sizes
 

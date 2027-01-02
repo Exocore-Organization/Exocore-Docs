@@ -507,7 +507,7 @@ mod distribution_checks {
                 "Scene Lighting",
                 "image+character",
             ),
-            ("/exomotion/whats-new", "v1.1.13", "current+features"),
+            ("/exomotion/whats-new", "v1.1.14", "current+features"),
         ] {
             let page = std::str::from_utf8(&app.pages[route].plain).unwrap();
             assert!(page.contains(marker), "{route} missing {marker}");

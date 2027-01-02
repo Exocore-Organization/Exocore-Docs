@@ -12,7 +12,7 @@ ExoMotion can create online speech with your own ElevenLabs API key, then insert
 
 1. Open **Home → Settings → ElevenLabs** (or **Add → Audio → ElevenLabs Voice-over** inside a project).
 2. Choose **Add API key**, tap **Paste** (mobile or desktop), or type into the masked field. Keys are numbered automatically as API Key 1, API Key 2, and so on; no custom name is required.
-3. Optionally enable **Allow MCP voice requests**. A newly added profile is disabled for MCP unless you explicitly enable it.
+3. Optionally enable **Allow MCP voice requests**. A newly added profile is disabled for MCP unless you explicitly enable it. On an enabled key, **Always allow MCP voice requests** grants standing consent for requested dialogue using included credits; disable it at any time.
 4. **Save API key**, then **Get info** to retrieve the provider-reported balance, usage percentage and reset date without generating speech. Voice and model lists load separately.
 5. Choose another saved profile from the profile selector when needed. Each profile is selected individually. In the full-screen Voice-over workspace you may explicitly select up to four approved paid backup profiles for that session. ExoMotion checks the primary paid workspace’s included balance and can route before a generation only to a distinct verified paid workspace with enough included credits and access to the same voice/model. Free plans, shared workspace keys, per-key limits, unknown identities, overage-enabled profiles, API errors, and completed or ambiguous submissions never trigger automatic routing.
 6. **Refresh all account quotas** shows each profile’s usage, total, remaining, exact local reset date and distinct verified workspace totals. Keys for a shared workspace count once; unverified workspace identities are excluded from the aggregate. Consolidated billing may share quota across separate workspaces, so the overview is informational, not a pooled credit balance.
@@ -45,7 +45,7 @@ The HTTP, WS/WSS, and stdio MCP server exposes six tools:
 | `elevenlabs_models_list` | Supported available speech models and languages. |
 | `elevenlabs_tts_generate` | Generate speech and add an editable audio asset at a specific frame of the exact active project. |
 
-The agent must read [the MCP ElevenLabs skill](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/mcp/skills/elevenlabs.md), use the specific enabled profile, obtain user authorization, and pass `confirmed:true` with the existing project ID and frame. It must never request the API key from the user or transmit it as a tool argument. Optional `backup_profile_ids` must contain up to four separate paid workspace profile IDs explicitly authorized for the request. The returned `profile_id_used` and `backup_used` identify the chosen account. Use response alignment, where supplied, for word-timed captions and approximate mouth cues, not as phoneme data.
+The agent must read [the MCP ElevenLabs skill](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.14/mcp/skills/elevenlabs.md), use the specific enabled profile, obtain user authorization, and pass `confirmed:true` with the existing project ID and frame. If the selected MCP-enabled profile reports `mcp_always_allow:true`, the owner enabled standing permission locally; omit `confirmed` for requested dialogue. Explicit false refuses; optional backup workspace routing still requires explicit confirmation. It must never request the API key from the user or transmit it as a tool argument. Optional `backup_profile_ids` must contain up to four separate paid workspace profile IDs explicitly authorized for the request. The returned `profile_id_used` and `backup_used` identify the chosen account. Use response alignment, where supplied, for word-timed captions and approximate mouth cues, not as phoneme data.
 
 ## Credential protection and account limits
 
@@ -61,3 +61,11 @@ ExoMotion is not affiliated with ElevenLabs. Only the requested text is sent to 
 Generation refuses accounts unless the subscription response confirms that usage-based overages are disabled or unavailable. Disable usage-based billing in ElevenLabs before generating. External usage may still change included quota between requests.
 
 Desktop deployments may explicitly configure a trusted CA bundle through the standard process environment variable `SSL_CERT_FILE`. Without it the client uses the packaged Mozilla roots. Certificate and hostname verification remain enabled. Android uses packaged roots.
+
+## Encrypted backup and restore
+
+The Accounts page now includes **Export** and **Import**. Choose a strong backup password (12–128 bytes). The portable .exovoice archive encrypts credentials with authenticated ChaCha20-Poly1305 and PBKDF2-HMAC-SHA256 (600,000 iterations). Export uses the native file chooser. Import merges new keys, skips duplicates, rejects wrong passwords or modified files without changes, and keeps imported keys MCP-disabled until locally enabled. No password or key is exposed through MCP. Keep backups private.
+
+[<img src="images/mobile/elevenlabs-backup-v1114.webp" width="270" alt="Native ElevenLabs encrypted key backup card with simulated QA credits">](images/mobile/elevenlabs-backup-v1114.webp)
+
+*Native mobile-size QA screenshot; quota values are simulated, not a real account balance.*

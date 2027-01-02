@@ -6,7 +6,7 @@
 
 [Choose your download →](README.md#download)
 
-**Current Android identity:** org.exocore.exomotion, version code 27. The permanent replacement signer starts with v1.1.13; older com.exomotion and mismatched certificates require a fresh installation. [Signing transition details](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/android-signing-transition-2027.md).
+**Current Android identity:** org.exocore.exomotion, version code 28. The permanent replacement signer starts with v1.1.13; older com.exomotion and mismatched certificates require a fresh installation. [Signing transition details](https://github.com/Exocore-Organization/ExoMotion/blob/v1.1.13/docs/android-signing-transition-2027.md).
 
 Before updating or uninstalling, export a **Project ZIP** of any work you want to keep. Uninstalling can erase the app’s local projects.
 
@@ -40,7 +40,7 @@ Use **amd64** on 64-bit Intel or AMD systems and **i386** on 32-bit x86 systems.
 
 1. Open the DEB in your system’s software installer. Check for the **exomotion** package and the version corresponding to the official release you downloaded.
 2. Review the dependencies. Your system may need internet access to install FFmpeg, graphics and audio libraries.
-3. If the installer reports unmet dependencies, check your distribution version. The v1.1.13 package requires libc6 2.39 or later and libasound2t64. Ubuntu 22.04 or Debian 12 may not satisfy these dependencies. No standalone Linux binary is attached to this release. Avoid forcing replacements for system libraries.
+3. If the installer reports unmet dependencies, check your distribution version. The v1.1.14 package requires libc6 2.39 or later and libasound2t64. Ubuntu 22.04 or Debian 12 may not satisfy these dependencies. No standalone Linux binary is attached to this release. Avoid forcing replacements for system libraries.
 4. Open **ExoMotion** from the app menu.
 
 ## Verify your file
@@ -49,7 +49,7 @@ In the file properties, look for **Checksums** or **Hash** and select **SHA-256*
 
 ## Update the app
 
-Open **Home → Settings → Check for updates**. Choose Later to finish your work. v1.1.13 is the new signing baseline with seven full installers and no published deltas. If updating from an older signing identity or package ID, export your projects first. Android does not allow a differently signed APK to replace an installed app; do not uninstall just to check an APK. For subsequent releases the updater can select a verified compatible patch when one is published; otherwise it requires a full matching installer. See [Incremental updates](delta-updates.md).
+Open **Home → Settings → Check for updates**. Choose Later to finish your work. v1.1.14 retains the v1.1.13 signing baseline, with seven full installers and no published deltas. If updating from an older signing identity or package ID, export your projects first. Android does not allow a differently signed APK to replace an installed app; do not uninstall just to check an APK. For subsequent releases the updater can select a verified compatible patch when one is published; otherwise it requires a full matching installer. See [Incremental updates](delta-updates.md).
 
 | [Desktop ↗](images/desktop/settings.webp) | [Mobile ↗](images/mobile/settings.webp) |
 | :---: | :---: |
@@ -65,7 +65,7 @@ Open **Home → Settings → Check for updates**. Choose Later to finish your wo
 4. Reopen ExoMotion after Android replaces the app. The APK staging file is cleaned up after completion. Do not uninstall just to update; if a signing or ABI mismatch is reported, stop.
 5. Keep enough internal storage for twice the full APK size plus 32 MiB. Delta-aware builds also need room for the downloaded patch; see the [storage guidance](delta-updates.md#android).
 
-The v1.1.13 seven full packages and release metadata were verified. All seven release build jobs passed, and all four signed APKs share the authorized certificate; physical handset installation, relaunch and persistent storage permission flows still require device testing. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
+The v1.1.14 seven full packages and release metadata were verified. All seven release build jobs passed, and all four signed APKs share the authorized certificate; physical handset installation, relaunch and persistent storage permission flows still require device testing. If manual installation is needed, use the same installed ABI from the [latest stable release](Home.md).
 
 ---
 

@@ -34,8 +34,8 @@ withDeltas.assets=withDeltas.assets.filter(a=>a.name!=="ExoMotion.exe");
 assert.equal(validate(withDeltas),null,"Windows delta must never substitute for missing full EXE");
 console.log("Latest stable release validation: version, exact filenames, size, digest, canonical URL, missing/duplicate/unsafe assets passed");
 
-// Actual published v1.1.13 metadata. Seven installers, no current deltas.
-const official=require("./release-v1.1.13.json");
+// Actual published v1.1.14 metadata. Seven installers, no current deltas.
+const official=require("./release-v1.1.14.json");
 const f=require("node:fs"), p=require("node:path");
 const docs=name=>f.readFileSync(p.join(__dirname,"../Exomotion",name),"utf8");
 assert.equal(official.tag_name,PINNED);

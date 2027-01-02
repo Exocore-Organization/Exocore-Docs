@@ -3,7 +3,7 @@
   "use strict";
   const REPO = "https://github.com/Exocore-Organization/ExoMotion";
   const API = "https://api.github.com/repos/Exocore-Organization/ExoMotion/releases/latest";
-  const PINNED = "v1.1.13";
+  const PINNED = "v1.1.14";
   const TTL = 120000;
   const KEY = "exomotion-stable-release-v3";
   const TAG = /^v(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
