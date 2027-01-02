@@ -51,8 +51,9 @@ feature; the existing v1.1.13 public download may not include it.
 [<img src="images/mobile/live-mcp-cursors.webp" width="250" alt="ExoMotion Timeline workspace with live colored agent cursors, native artwork and editable timeline layers.">](images/mobile/live-mcp-cursors.webp)
 
 [Watch the actual native mobile recording (13 seconds)](assets/Live-MCP-Mobile.mp4).
-The development QA used 12 independent test client sessions (six WebSocket
+The earlier development QA shown above used 12 independent test client sessions (six WebSocket
 and six HTTP), 35 actual edits, 12 visible named cursors and 12 saved layers.
+The current development build limits display to five colored pointers, with smooth eased curved movement. A subsequent native Classic mobile test verified five actual client sessions (three WebSocket, two HTTP), 19 editable layers, real split, cut, shortening and lengthening operations, and playback.
 This was a native mobile-sized editor capture on Linux, not a physical-phone
 or external TLS test. Each edit changes the real project; the colored overlay
 does not appear in the project or video export.
@@ -68,8 +69,7 @@ private URL or an agent's token publicly. The server supports up to 16
 transient identities and eight WebSocket clients per listener. Inactive
 pointers disappear after 35 seconds; tokens expire after 120 seconds of
 inactivity. A browser's actual mouse is not controlled. Ordinary MCP tool
-calls show illustrative activity-based positions; explicit moves use exact
-normalized workspace coordinates.
+calls anchor real layer edits to the visible timeline geometry, including split/cut frame positions and the changed trim edge. Off-screen clips use a fallback activity region. Explicit moves use exact normalized workspace coordinates. The current UI shows at most five pointers; this is a display cap, not a connection cap.
 
 Call these four tools from a compatible client:
 
